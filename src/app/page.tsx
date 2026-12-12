@@ -6,6 +6,8 @@ import ShotFrame from "@/components/ShotFrame";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
+  availability,
+  competencies,
   depthOf,
   experience,
   heroReadout,
@@ -83,6 +85,41 @@ function Portrait() {
   );
 }
 
+function Availability() {
+  return (
+    <div data-solid className="glass flex max-w-[680px] flex-col gap-4 p-5 md:p-6">
+      <p className="label flex items-center gap-2 !text-signal">
+        <span className="pulse-dot inline-block size-1.5 rounded-full bg-signal" aria-hidden="true" />
+        {availability.status} · open to new challenges
+      </p>
+      <p className="text-ink/85">{availability.pitch}</p>
+      <div className="grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <span className="label">Full-time roles</span>
+          <ul className="flex flex-wrap gap-1.5">
+            {availability.roles.map((r) => (
+              <li key={r} className="chip !text-ink/90">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-2">
+          <span className="label">Freelance &amp; contract</span>
+          <ul className="flex flex-wrap gap-1.5">
+            {availability.freelance.map((r) => (
+              <li key={r} className="chip !text-ink/90">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="text-sm text-muted">{availability.where}</p>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section id="top" data-depth={0} className="relative flex min-h-[100svh] items-center pb-24 pt-28">
@@ -92,39 +129,41 @@ function Hero() {
           <p className="label flex items-start gap-3">
             <span className="pulse-dot mt-[0.3em] inline-block size-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
             <span>
-              <span className="text-signal">layer_00</span> // input · open to AI projects and roles
+              <span className="text-signal">layer_00</span> // input · open to AI engineering roles &amp; freelance projects
             </span>
           </p>
 
-          <h1 className="display text-[clamp(3.3rem,8.4vw,7.6rem)] !leading-[0.9]">
+          <h1 className="display text-[clamp(3rem,7.2vw,6.4rem)] !leading-[0.9]">
             I build AI
             <br />
             that <span className="text-signal">ships.</span>
           </h1>
 
           <p className="max-w-[60ch] text-lg text-ink/80 md:text-xl">
-            I&apos;m Shahnawaz Akhtar Fatmee, an AI engineer and the founder of{" "}
+            I&apos;m Shahnawaz Akhtar Fatmee, an AI engineer, full-stack AI developer and the founder of{" "}
             <a href="#influport" className="font-semibold text-founder hover:underline">
               InfluPort
             </a>
-            . I design, build, evaluate and deploy voice agents, RAG assistants and agentic systems that run in
-            production, not just in demos. Every project below is live: click it and it opens.
+            . I design, build, evaluate and deploy AI agents, RAG assistants and voice AI that run in production, not
+            just in demos. Every project below is live: click it and it opens.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a href="#work" className="btn btn-signal">
-              Fly through the work <span aria-hidden="true">↓</span>
+            <a href="#contact" className="btn btn-signal">
+              Hire me <span aria-hidden="true">→</span>
             </a>
-            <a href="#contact" className="btn btn-line">
-              Start a project
+            <a href="#work" className="btn btn-line">
+              Fly through the work <span aria-hidden="true">↓</span>
             </a>
             <a href={site.resume} download className="px-2 text-sm text-muted underline hover:text-ink">
               Résumé (PDF)
             </a>
           </div>
+
+          <Availability />
         </div>
 
-        <dl className="mt-14 grid max-w-[860px] grid-cols-2 overflow-hidden rounded-2xl border border-line sm:grid-cols-4">
+        <dl className="mt-10 grid max-w-[860px] grid-cols-2 overflow-hidden rounded-2xl border border-line sm:grid-cols-4">
           {heroReadout.map((r, i) => (
             <div
               key={r.k}
@@ -337,11 +376,39 @@ function Stack() {
   return (
     <section id="stack" data-depth={depthOf("stack")} className="py-28 md:py-36">
       <div className="shell">
-        <SectionHead depth={depthOf("stack")} title="Tools I use in production" intro="Grouped by what they're for. Everything here appears in the work above." />
+        <SectionHead
+          depth={depthOf("stack")}
+          title={
+            <>
+              Skills for <span className="text-signal">production AI</span>
+            </>
+          }
+          intro="What I bring to an AI team: agents that do real work, systems designed to stay fast and correct, and the full stack around them. Each one is backed by live work on this page."
+        />
+
+        <div className="grid gap-4 lg:grid-cols-3">
+          {competencies.map((c) => (
+            <article key={c.no} data-solid className="glass flex flex-col gap-4 p-6 md:p-7">
+              <span className="label !text-signal">{c.no} // core</span>
+              <h3 className="display text-[clamp(1.5rem,2.4vw,2rem)] !leading-[1.05]">{c.title}</h3>
+              <p className="text-ink/75">{c.body}</p>
+              <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+                <span className="label">Proven in</span>
+                {c.proof.map((p) => (
+                  <a key={p.href + p.label} href={p.href} className="chip !text-ink/90 transition-colors hover:!border-signal hover:!text-signal">
+                    {p.label}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="label mb-4 mt-14">Toolkit, grouped by what it&apos;s for</h3>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((s) => (
             <div key={s.group} data-solid className="glass flex flex-col gap-4 p-6">
-              <h3 className="font-display text-lg font-bold [font-stretch:108%]">{s.group}</h3>
+              <h4 className="font-display text-lg font-bold [font-stretch:108%]">{s.group}</h4>
               <ul className="flex flex-wrap gap-1.5">
                 {s.items.map((i) => (
                   <li key={i} className="chip !text-ink/90">
@@ -466,11 +533,12 @@ function Contact() {
         <div className="flex flex-col gap-6">
           <LayerTag depth={depthOf("contact")} />
           <h2 className="display text-[clamp(2.8rem,7vw,5.6rem)] !leading-[0.95]">
-            Let&apos;s ship <span className="text-signal">yours.</span>
+            Let&apos;s build <span className="text-signal">together.</span>
           </h2>
-          <p className="max-w-[48ch] text-lg text-ink/75">
-            A voice agent, a knowledge assistant, an agent that clears the busywork, or a prototype that needs to become
-            reliable. Send a few lines and I&apos;ll reply within one working day.
+          <p className="max-w-[50ch] text-lg text-ink/75">
+            Hiring an AI engineer, or need an AI product built? I&apos;m open to full-time roles and freelance work:
+            AI agents, knowledge assistants, voice AI, or a prototype that needs to become reliable. Send a few lines
+            and I&apos;ll reply within one working day.
           </p>
 
           <div data-solid className="glass flex flex-col px-6 py-2">

@@ -32,7 +32,7 @@ export const layers = [
   { id: "freelance", depth: 6, name: "freelance" },
   { id: "lab", depth: 7, name: "lab" },
   { id: "method", depth: 8, name: "method" },
-  { id: "stack", depth: 9, name: "stack" },
+  { id: "stack", depth: 9, name: "skills" },
   { id: "about", depth: 10, name: "about" },
   { id: "contact", depth: 11, name: "output" },
 ] as const;
@@ -46,9 +46,19 @@ export const nav = [
   { href: "#work", label: "Work" },
   { href: "#influport", label: "InfluPort" },
   { href: "#freelance", label: "Freelance" },
-  { href: "#lab", label: "Lab" },
+  { href: "#stack", label: "Skills" },
   { href: "#about", label: "About" },
 ];
+
+/** What I'm open to. Shown in the hero, About and Contact. */
+export const availability = {
+  status: "Available now",
+  pitch:
+    "I'm looking for a challenging AI engineering role where I can own systems end to end, and I take on a few freelance builds at a time.",
+  roles: ["AI Engineer", "Agentic AI / LLM Engineer", "Full-stack AI Developer"],
+  freelance: ["AI agents", "RAG assistants", "Voice AI", "AI MVPs"],
+  where: "Remote-ready · based in Lucknow, India (IST)",
+};
 
 export const heroReadout = [
   { v: "96%", k: "retrieval relevance" },
@@ -313,13 +323,63 @@ export const process = [
   { title: "Hand over", body: "Docs, a walkthrough for your team, and support if you want it." },
 ];
 
+/** The three things I want to be hired for. Each points at the work that proves it. */
+export const competencies = [
+  {
+    no: "01",
+    title: "AI agents & agentic systems",
+    body: "Agents that plan, call tools and finish real tasks, single or multi-agent, with business rules enforced in code and a person approving anything consequential.",
+    proof: [
+      { label: "FATMEE", href: "#fatmee" },
+      { label: "Gignaati Workbench", href: "#workbench" },
+      { label: "Voice agent", href: "#voice" },
+    ],
+  },
+  {
+    no: "02",
+    title: "AI system design",
+    body: "Architecture for real-time and retrieval systems: latency budgets, streaming, cloud vs. self-hosted inference, evaluation sets before launch, and monitoring after it.",
+    proof: [
+      { label: "Voice on NVIDIA GB10", href: "#lab" },
+      { label: "RAG with evals", href: "#rag" },
+    ],
+  },
+  {
+    no: "03",
+    title: "Full-stack AI development",
+    body: "From the model to the product people pay for: Python and FastAPI back ends, React and Next.js front ends, databases, payments and deployment.",
+    proof: [
+      { label: "InfluPort", href: "#influport" },
+      { label: "Freelance build", href: "#freelance" },
+    ],
+  },
+];
+
 export const skills = [
-  { group: "Voice & speech", items: ["Pipecat", "Sarvam STT / TTS", "Exotel telephony", "WebSocket audio", "Latency measurement"] },
-  { group: "LLMs & agents", items: ["OpenAI tool calling", "Gemini", "Local LLMs on NVIDIA GB10", "MCP", "LangChain", "LangGraph", "Human-in-the-loop"] },
-  { group: "Retrieval & evaluation", items: ["RAG", "bge-m3 / MiniLM embeddings", "ChromaDB", "FAISS", "Pinecone", "Chunking", "Grounding checks"] },
-  { group: "ML & NLP", items: ["PyTorch", "Hugging Face Transformers", "BERT fine-tuning", "scikit-learn", "XGBoost", "Recommenders"] },
-  { group: "Backend & shipping", items: ["Python", "FastAPI", "Flask", "PostgreSQL", "SQLite", "Docker", "nginx", "SSE", "Razorpay"] },
-  { group: "Product frontend", items: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Three.js"] },
+  {
+    group: "Agents & orchestration",
+    items: ["LangGraph", "LangChain", "Multi-agent workflows", "Tool / function calling", "MCP", "Human-in-the-loop", "Guardrails & validation"],
+  },
+  {
+    group: "LLMs & retrieval",
+    items: ["OpenAI", "Gemini", "Local LLMs on NVIDIA GB10", "Structured outputs", "RAG pipelines", "bge-m3 / MiniLM", "ChromaDB", "FAISS", "Pinecone", "Grounding checks"],
+  },
+  {
+    group: "System design & MLOps",
+    items: ["Streaming (WebSocket, SSE)", "Latency & cost budgets", "Self-hosted inference", "Evaluation sets", "Docker", "nginx", "Monitoring & rate limits"],
+  },
+  {
+    group: "Voice AI",
+    items: ["Pipecat", "Sarvam STT / TTS", "Exotel telephony", "Real-time audio", "Latency measurement"],
+  },
+  {
+    group: "Full-stack",
+    items: ["Python", "FastAPI", "Flask", "PostgreSQL", "SQLite", "React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Razorpay"],
+  },
+  {
+    group: "ML & NLP",
+    items: ["PyTorch", "Hugging Face Transformers", "BERT fine-tuning", "scikit-learn", "XGBoost", "Recommender systems"],
+  },
 ];
 
 export const experience = [
@@ -366,7 +426,8 @@ export const experience = [
 ];
 
 export const quickFacts = [
-  { k: "Role", v: "AI / ML Engineer: voice AI, LLMs, RAG, agents" },
+  { k: "Role", v: "AI Engineer: agents, AI system design, full-stack AI" },
+  { k: "Open to", v: "Full-time AI engineering roles · freelance & contract" },
   { k: "Building", v: "InfluPort (founder) · Swaran Soft (AI/ML)" },
   { k: "Strongest proof", v: "96% relevant retrieval, 95% grounded answers" },
   { k: "Education", v: "B.Tech CSE, Integral University · First Division, 2026" },

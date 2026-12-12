@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     template: "%s | Shahnawaz Akhtar Fatmee",
   },
   description:
-    "AI engineer and founder of InfluPort. I design, build, evaluate and deploy production voice agents, RAG assistants and agentic AI. Click any project to open it live.",
+    "AI engineer, full-stack AI developer and founder of InfluPort, open to full-time AI engineering roles and freelance projects. I design, build, evaluate and deploy AI agents, RAG assistants and voice AI. Click any project to open it live.",
   authors: [{ name: site.name }],
   openGraph: {
     type: "website",
     title: "Shahnawaz Akhtar Fatmee | AI Engineer & Founder of InfluPort",
-    description: "Voice agents, RAG assistants and agentic AI, shipped to production and measured. Fly through the work in 3D.",
+    description: "AI agents, RAG assistants and voice AI, shipped to production and measured. Open to AI engineering roles and freelance projects.",
   },
 };
 
@@ -45,7 +45,7 @@ const personJsonLd = {
     { "@type": "Organization", name: "InfluPort", url: site.influport },
     { "@type": "Organization", name: "Swaran Soft Support Solutions Pvt. Ltd." },
   ],
-  knowsAbout: ["Voice AI agents", "Retrieval-augmented generation", "AI agents", "LLM evaluation", "FastAPI", "PyTorch"],
+  knowsAbout: ["AI agents", "Multi-agent systems", "AI system design", "Retrieval-augmented generation", "Voice AI agents", "LLM evaluation", "Full-stack development", "FastAPI", "Next.js", "PyTorch"],
   sameAs: [site.linkedin, site.github, site.huggingface],
 };
 

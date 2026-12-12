@@ -15,7 +15,7 @@ One immersive page built with Next.js 16, Tailwind CSS 4 and Three.js (React Thr
 | 06 freelance | Innovations Demandify & Supply website | innovationdemandifysupply.com |
 | 07 lab | NVIDIA GB10 voice stack, BERT, CKD detection, movie recommender | |
 | 08 method | How a project runs, principles | |
-| 09 stack | Skills | |
+| 09 skills | Core strengths (AI agents, AI system design, full-stack AI) and grouped toolkit | |
 | 10 about | Story, experience, degree certificate, résumé | |
 | 11 output | Contact form and direct details | |
 
