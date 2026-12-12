@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* "Forward pass": the page is a flight through a neural network.
+   Near-black stage, phosphor-lime signal, cyan neurons, coral for the founder story.
+   Extra-wide display type, mono layer readouts, glass cards over the 3D. */
+:root {
+  --bg: #05070a;
+  --surface: #0a0e13;
+  --raised: #121820;
+  --ink: #e9eef3;
+  --muted: #8d98a5;
+  --line: #1c232d;
+  --signal: #c4f25b;
+  --signal-ink: #0a1100;
+  --cool: #6ad7ff;
+  --founder: #ff8a5c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-cool: var(--cool);
+  --color-founder: var(--founder);
+
+  --font-display: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  ::selection { background: var(--signal); color: var(--signal-ink); }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+  a { text-underline-offset: 3px; }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  @media (max-width: 560px) {
+    .shell {
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  /* Glass card that sits over the 3D network */
+  .glass {
+    background: color-mix(in srgb, var(--bg) 66%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+    border-radius: 22px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-weight: 600;
+    font-size: 0.98rem;
+    padding: 0.85em 1.3em;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-signal { background: var(--signal); color: var(--signal-ink); }
+  .btn-signal:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 18%, transparent); }
+  .btn-founder { background: var(--founder); color: #1a0a03; }
+  .btn-founder:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--founder) 20%, transparent); }
+  .btn-cool { background: var(--cool); color: #021018; }
+  .btn-cool:hover { box-shadow: 0 0 0 6px color-mix(in srgb, var(--cool) 20%, transparent); }
+  .btn-line { border-color: color-mix(in srgb, var(--ink) 18%, transparent); color: var(--ink); background: color-mix(in srgb, var(--bg) 40%, transparent); }
+  .btn-line:hover { border-color: var(--ink); }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.3em 0.75em;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+}
+
+@keyframes pulse-dot { 50% { opacity: 0.3; } }
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+@keyframes cue { 0%, 100% { transform: translateY(0); opacity: 0.5; } 50% { transform: translateY(6px); opacity: 1; } }
+.cue { animation: cue 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

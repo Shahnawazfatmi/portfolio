@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.DS_Store
+
+# local-only folders (kept on disk, not in the repo)
+previous-design/
+old-static-site/
+main.py
+.vercel

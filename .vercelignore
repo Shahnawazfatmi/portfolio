@@ -1,0 +1,8 @@
+# Only the site's source is uploaded; Vercel builds it.
+node_modules
+.next
+out
+previous-design
+old-static-site
+main.py
+*.log
