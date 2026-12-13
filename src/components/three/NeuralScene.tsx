@@ -3,7 +3,7 @@
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
-import { LAST_DEPTH, projects, type Project } from "@/lib/content";
+import type { Project } from "@/lib/content";
 import { CAM_OFFSET, GAP, journey } from "@/lib/journey";
 import { SHOT_ASPECT, composeShot, loadImage } from "@/lib/shot";
 
@@ -18,8 +18,9 @@ const COOL = new THREE.Color("#6ad7ff");
 const FOUNDER = "#ff8a5c";
 const SPACING = 4.2;
 const START_Z = 12;
-const END_Z = -LAST_DEPTH * GAP - 16;
-const CORE_Z = -LAST_DEPTH * GAP - 11;
+/** Where the network ends and where the output node sits, for a page whose last layer is `lastDepth`. */
+const endZ = (lastDepth: number) => -lastDepth * GAP - 16;
+const coreZ = (lastDepth: number) => -lastDepth * GAP - 11;
 
 function mulberry32(seed: number) {
   return () => {
@@ -33,9 +34,9 @@ function mulberry32(seed: number) {
 
 /* ------------------------------------------------------------------ network */
 
-function buildNetwork(dense: boolean) {
+function buildNetwork(dense: boolean, END_Z: number) {
   const r = mulberry32(20261212);
-  const perLayer = dense ? 46 : 26;
+  const perLayer = dense ? 32 : 28;
   const layerCount = Math.floor((START_Z - END_Z) / SPACING) + 1;
 
   const pos: number[] = [];
@@ -61,7 +62,7 @@ function buildNetwork(dense: boolean) {
   }
 
   // Dust between the layers, for depth.
-  const dust = dense ? 1400 : 600;
+  const dust = dense ? 700 : 520;
   for (let i = 0; i < dust; i++) {
     pos.push((r() - 0.5) * 30, (r() - 0.5) * 18, START_Z - r() * (START_Z - END_Z));
     seed.push(r());
@@ -119,8 +120,8 @@ const FADE = /* glsl */ `
   }
 `;
 
-function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
-  const { nodes, edges } = useMemo(() => buildNetwork(dense), [dense]);
+function Network({ dense, motion, lastDepth }: { dense: boolean; motion: boolean; lastDepth: number }) {
+  const { nodes, edges } = useMemo(() => buildNetwork(dense, endZ(lastDepth)), [dense, lastDepth]);
   const gl = useThree((s) => s.gl);
 
   const nodeMat = useMemo(
@@ -133,12 +134,13 @@ function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
           uTime: { value: 0 },
           uFocusZ: { value: 0 },
           uPixel: { value: 1 },
+          uBoost: { value: 1 },
           uSignal: { value: SIGNAL },
           uCool: { value: COOL },
         },
         vertexShader: /* glsl */ `
           attribute float aSeed; attribute float aSize; attribute float aHue;
-          uniform float uTime; uniform float uFocusZ; uniform float uPixel;
+          uniform float uTime; uniform float uFocusZ; uniform float uPixel; uniform float uBoost;
           uniform vec3 uSignal; uniform vec3 uCool;
           varying vec3 vColor; varying float vAlpha;
           ${FADE}
@@ -149,7 +151,7 @@ function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
             float breathe = 0.65 + 0.35 * sin(uTime * 1.3 + aSeed * 6.2831);
             gl_PointSize = clamp(aSize * uPixel * (1.0 + focus) * 26.0 / dist, 1.0, 30.0 * uPixel);
             vColor = mix(mix(uCool, vec3(0.92), 0.35), uSignal, aHue);
-            vAlpha = (0.3 + 0.7 * focus) * breathe * depthFade(dist);
+            vAlpha = (0.22 + 0.5 * focus) * breathe * depthFade(dist) * uBoost;
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -175,19 +177,20 @@ function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
           uTime: { value: 0 },
           uFocusZ: { value: 0 },
           uMotion: { value: 1 },
+          uBoost: { value: 1 },
           uSignal: { value: SIGNAL },
           uCool: { value: COOL },
         },
         vertexShader: /* glsl */ `
           attribute float aT; attribute float aPhase; attribute float aSpeed; attribute float aHue;
-          uniform float uFocusZ;
+          uniform float uFocusZ; uniform float uBoost;
           varying float vT; varying float vPhase; varying float vSpeed; varying float vHue; varying float vAlpha;
           ${FADE}
           void main() {
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
             float focus = exp(-abs(position.z - uFocusZ) / 6.0);
             vT = aT; vPhase = aPhase; vSpeed = aSpeed; vHue = aHue;
-            vAlpha = (0.35 + 0.65 * focus) * depthFade(-mv.z);
+            vAlpha = (0.25 + 0.45 * focus) * depthFade(-mv.z) * uBoost;
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -198,7 +201,7 @@ function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
             float p = fract(uTime * vSpeed * uMotion + vPhase);
             float pulse = smoothstep(0.07, 0.0, abs(vT - p));
             vec3 base = mix(uCool, uSignal, vHue);
-            float a = vAlpha * (0.075 + pulse * 0.95);
+            float a = vAlpha * (0.06 + pulse * 0.7);
             gl_FragColor = vec4(base * (0.5 + pulse), a);
           }
         `,
@@ -222,6 +225,9 @@ function Network({ dense, motion }: { dense: boolean; motion: boolean }) {
     nodeMat.uniforms.uTime.value = t;
     nodeMat.uniforms.uFocusZ.value = focusZ;
     nodeMat.uniforms.uPixel.value = gl.getPixelRatio();
+    // Phones show less of the network between cards, so it glows a little brighter there.
+    nodeMat.uniforms.uBoost.value = dense ? 1 : 1.45;
+    edgeMat.uniforms.uBoost.value = dense ? 1 : 1.45;
     edgeMat.uniforms.uTime.value = state.clock.elapsedTime;
     edgeMat.uniforms.uMotion.value = motion ? 1 : 0;
     edgeMat.uniforms.uFocusZ.value = focusZ;
@@ -382,7 +388,8 @@ function Screen({ p, motion }: { p: Project; motion: boolean }) {
 
 /* --------------------------------------------------------------- output node */
 
-function Core({ motion }: { motion: boolean }) {
+function Core({ motion, lastDepth }: { motion: boolean; lastDepth: number }) {
+  const CORE_Z = coreZ(lastDepth);
   const group = useRef<THREE.Group>(null);
   const { geometry, material, halo } = useMemo(() => {
     const r = mulberry32(99);
@@ -462,10 +469,14 @@ function Rig({ motion }: { motion: boolean }) {
   const camera = useThree((s) => s.camera);
   const cur = useRef<{ x: number; y: number; z: number } | null>(null);
 
-  useFrame((_, dt) => {
+  useFrame((state, dt) => {
     const tz = -journey.depth * GAP + CAM_OFFSET;
-    const tx = motion ? journey.pointerX * 0.45 : 0;
-    const ty = motion ? -journey.pointerY * 0.28 : 0;
+    // A slow drift keeps the scene alive on touch screens, where there is no mouse to follow.
+    const t = state.clock.elapsedTime;
+    const driftX = Math.sin(t * 0.21) * 0.32;
+    const driftY = Math.sin(t * 0.17 + 1.3) * 0.18;
+    const tx = motion ? journey.pointerX * 0.45 + driftX : 0;
+    const ty = motion ? -journey.pointerY * 0.28 + driftY : 0;
     if (!cur.current) cur.current = { x: tx, y: ty, z: tz };
     const c = cur.current;
     const kz = motion ? 1 - Math.exp(-dt * 3.4) : 1;
@@ -495,10 +506,15 @@ export default function NeuralScene({
   eventSource,
   motion,
   dense,
+  screens,
+  lastDepth,
 }: {
   eventSource: RefObject<HTMLElement | null>;
   motion: boolean;
   dense: boolean;
+  /** Projects that get a clickable 3D screen at their layer. */
+  screens: Project[];
+  lastDepth: number;
 }) {
   return (
     <WebGLBoundary>
@@ -511,11 +527,11 @@ export default function NeuralScene({
       >
         <color attach="background" args={["#05070a"]} />
         <Rig motion={motion} />
-        <Network dense={dense} motion={motion} />
-        {projects.map((p) => (
+        <Network dense={dense} motion={motion} lastDepth={lastDepth} />
+        {screens.map((p) => (
           <Screen key={p.id} p={p} motion={motion} />
         ))}
-        <Core motion={motion} />
+        <Core motion={motion} lastDepth={lastDepth} />
       </Canvas>
     </WebGLBoundary>
   );

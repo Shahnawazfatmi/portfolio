@@ -1,10 +1,10 @@
 "use client";
 
-import { layers } from "@/lib/content";
+import type { Layer } from "@/lib/content";
 import { useLayer } from "./useLayer";
 
 /** A depth gauge on the right edge: one tick per layer, the current one lit. */
-export default function LayerRail() {
+export default function LayerRail({ layers }: { layers: Layer[] }) {
   const layer = useLayer();
   return (
     <nav aria-label="Layers" className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 xl:block">

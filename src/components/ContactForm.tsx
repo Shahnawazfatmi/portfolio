@@ -3,9 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/content";
 
-// Set NEXT_PUBLIC_FORMSPREE_ENDPOINT (e.g. https://formspree.io/f/abcdwxyz) to receive messages directly.
-// Without it, the form opens the visitor's email app with the message filled in.
-const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
+// Messages go to Formspree when a form ID is set: `site.formspree` in content.ts, or the
+// NEXT_PUBLIC_FORMSPREE_ENDPOINT env var. Either a bare ID ("abcdwxyz") or the full URL works.
+// Without one, the form opens the visitor's email app with the message filled in.
+const formspree = (process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT || site.formspree).trim();
+const endpoint = !formspree ? "" : formspree.startsWith("http") ? formspree : `https://formspree.io/f/${formspree}`;
 
 type Status = { kind: "idle" | "error" | "sending" | "sent" | "mail"; text: string };
 
@@ -33,7 +35,8 @@ export default function ContactForm() {
       return;
     }
 
-    const subject = `${data.type}: ${data.service} (${data.name.trim()})`;
+    // The Formspree form is shared with another site, so portfolio messages are tagged.
+    const subject = `[Portfolio] ${data.type}: ${data.service} (${data.name.trim()})`;
 
     if (endpoint) {
       setStatus({ kind: "sending", text: "Sending…" });
@@ -41,7 +44,7 @@ export default function ContactForm() {
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, _subject: subject }),
+          body: JSON.stringify({ ...data, source: "Portfolio website", _subject: subject }),
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
@@ -76,20 +79,20 @@ export default function ContactForm() {
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-type" className="text-sm font-semibold">I&apos;m reaching out about</label>
           <select id="cf-type" name="type" className={inputCls}>
-            <option>A freelance project</option>
             <option>A full-time role</option>
+            <option>A freelance project</option>
             <option>Something else</option>
           </select>
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-service" className="text-sm font-semibold">Area</label>
           <select id="cf-service" name="service" className={inputCls}>
-            <option>Knowledge assistant (RAG)</option>
-            <option>Voice AI agent</option>
-            <option>Agentic workflow automation</option>
-            <option>AI product / MVP build</option>
-            <option>Evaluation / hardening</option>
-            <option>Not sure yet</option>
+            <option>AI agents / agentic AI</option>
+            <option>AI automation</option>
+            <option>RAG / knowledge assistant</option>
+            <option>Voice AI</option>
+            <option>Full-stack AI product</option>
+            <option>Something else</option>
           </select>
         </div>
       </div>
@@ -101,7 +104,7 @@ export default function ContactForm() {
           rows={6}
           required
           aria-invalid={invalid.message || undefined}
-          placeholder="For example: a phone agent that books appointments for our 3 clinics, in English and Hindi."
+          placeholder="For example: we're hiring an AI engineer to build agentic workflows for our operations team."
           className={`${inputCls} min-h-[150px] resize-y`}
         />
       </div>

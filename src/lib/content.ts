@@ -12,6 +12,8 @@ export const site = {
   huggingface: "https://huggingface.co/fatmee",
   influport: "https://influport.in",
   resume: "/Shahnawaz_Akhtar_Fatmee_Resume.pdf",
+  /** Formspree form ID (public: it is visible in the page anyway). Empty = the form opens the visitor's email app. */
+  formspree: "maeelgpa",
   portrait: "/me/portrait.jpg",
   avatar: "/me/avatar.webp",
   location: "Lucknow, India",
@@ -19,56 +21,93 @@ export const site = {
 };
 
 /**
- * The page is one forward pass through a neural network. Each section is a layer,
+ * Each page is a forward pass through a neural network. Each section is a layer,
  * and `depth` is how far the 3D camera has flown when that section is centred.
  */
-export const layers = [
+export type Layer = { id: string; depth: number; name: string };
+
+/** Home: a short flight. */
+export const homeLayers: Layer[] = [
   { id: "top", depth: 0, name: "input" },
-  { id: "influport", depth: 1, name: "founder" },
-  { id: "voice", depth: 2, name: "voice" },
-  { id: "rag", depth: 3, name: "retrieval" },
-  { id: "fatmee", depth: 4, name: "agents" },
-  { id: "workbench", depth: 5, name: "multi-agent" },
+  { id: "approach", depth: 1, name: "approach" },
+  { id: "work", depth: 2, name: "projects" },
+  { id: "stack", depth: 3, name: "skills" },
+  { id: "about", depth: 4, name: "about" },
+  { id: "contact", depth: 5, name: "output" },
+];
+
+/** /projects: one layer per project, then research. */
+export const projectLayers: Layer[] = [
+  { id: "top", depth: 0, name: "index" },
+  { id: "voice", depth: 1, name: "voice" },
+  { id: "rag", depth: 2, name: "retrieval" },
+  { id: "fatmee", depth: 3, name: "agents" },
+  { id: "workbench", depth: 4, name: "multi-agent" },
+  { id: "influport", depth: 5, name: "founder" },
   { id: "freelance", depth: 6, name: "freelance" },
-  { id: "lab", depth: 7, name: "lab" },
-  { id: "method", depth: 8, name: "method" },
-  { id: "stack", depth: 9, name: "skills" },
-  { id: "about", depth: 10, name: "about" },
-  { id: "contact", depth: 11, name: "output" },
-] as const;
+  { id: "lab", depth: 7, name: "research" },
+  { id: "hire", depth: 8, name: "output" },
+];
 
-export const LAST_DEPTH = layers[layers.length - 1].depth;
-
-export type LayerId = (typeof layers)[number]["id"];
-export const depthOf = (id: LayerId) => layers.find((l) => l.id === id)!.depth;
+export const depthIn = (layers: Layer[], id: string) => layers.find((l) => l.id === id)!.depth;
+export const lastDepth = (layers: Layer[]) => layers[layers.length - 1].depth;
 
 export const nav = [
-  { href: "#work", label: "Work" },
-  { href: "#influport", label: "InfluPort" },
-  { href: "#freelance", label: "Freelance" },
-  { href: "#stack", label: "Skills" },
-  { href: "#about", label: "About" },
+  { href: "/projects/", label: "Projects" },
+  { href: "/#stack", label: "Skills" },
+  { href: "/#about", label: "About" },
 ];
 
 /** What I'm open to. Shown in the hero, About and Contact. */
 export const availability = {
-  status: "Available now",
+  /** The hero heading types through these. */
+  roles: ["AI Engineer", "Agentic AI Developer", "AI Automation Engineer", "Full-stack AI Engineer"],
+  status: "Available for full-time AI roles",
   pitch:
-    "I'm looking for a challenging AI engineering role where I can own systems end to end, and I take on a few freelance builds at a time.",
-  roles: ["AI Engineer", "Agentic AI / LLM Engineer", "Full-stack AI Developer"],
-  freelance: ["AI agents", "RAG assistants", "Voice AI", "AI MVPs"],
-  where: "Remote-ready · based in Lucknow, India (IST)",
+    "I design, build and ship AI agents, RAG systems and voice AI that run in production, with a focus on security, low latency and cost. I'm looking for a challenging role on an AI team where I can own systems from design to deployment.",
+  now: "Building production AI at Swaran Soft · Founder of InfluPort",
+  stack: ["Qwen", "OpenAI", "LangGraph", "MCP", "RAG", "FastAPI", "PyTorch"],
 };
+
+/** Home: why I self-host models, and what it buys a product. */
+export const approach = {
+  title: "Secure, fast and cost-efficient AI",
+  intro:
+    "Calling GPT or Grok for every request is fine for a prototype. At scale it gets expensive, sends your data to a third party, and adds a network round-trip to every answer. Where it pays off, I fine-tune open models such as Qwen and deploy them on our own servers.",
+  pipeline: ["Open model, such as Qwen", "Fine-tuned on your data", "Deployed on your own servers", "Private, fast, lower cost"],
+  pillars: [
+    {
+      id: "security",
+      title: "Security",
+      lead: "Your data stays on your servers.",
+      body: "Self-hosted models keep prompts and documents inside your network. Agents ask before consequential actions, and business rules live in code, not in the prompt.",
+    },
+    {
+      id: "latency",
+      title: "Latency",
+      lead: "Inference next to your app.",
+      body: "Models served on our own GPUs, such as an NVIDIA GB10, with streamed responses. No third-party round-trip on every call.",
+    },
+    {
+      id: "cost",
+      title: "Cost",
+      lead: "No per-token bill.",
+      body: "Hosted APIs charge for every token, so the bill grows with every user. A fine-tuned open model runs on fixed infrastructure; hosted APIs stay for the jobs that need them.",
+    },
+  ],
+} as const;
 
 export const heroReadout = [
   { v: "96%", k: "retrieval relevance" },
   { v: "95%", k: "answers grounded" },
-  { v: "~0.4s", k: "TTS time-to-audio" },
-  { v: "3", k: "systems live" },
+  { v: "~0.4s", k: "voice time-to-audio" },
 ];
 
 export type Project = {
   id: "influport" | "voice" | "rag" | "fatmee" | "workbench" | "freelance";
+  /** For the short cards on the home page. */
+  label: string;
+  short: string;
   depth: number;
   /** Which side of the screen the 3D window sits on. The text card takes the other side. */
   side: 1 | -1;
@@ -90,40 +129,14 @@ export type Project = {
   shot: { src: string; alt: string; crop?: [number, number, number, number] };
 };
 
+/** Every project, in the order the camera flies through them on /projects. */
 export const projects: Project[] = [
   {
-    id: "influport",
+    id: "voice",
+    label: "Voice AI",
+    short: "A phone agent that books appointments",
     depth: 1,
     side: 1,
-    accent: "founder",
-    badge: "Founder · Live",
-    kind: "My startup · founder & sole builder",
-    title: "InfluPort: one link that wins creators brand deals",
-    summary:
-      "Indian creators get their portfolio, media kit and rupee rate card on one shareable link, plus an AI Creator Studio that plans their videos with them. I designed, built and run the whole product myself.",
-    flow: ["Creator signs up", "Page live in ~10 min", "Shares one link", "Brand sends a brief", "Deal closes on WhatsApp"],
-    built: [
-      "Creator pages at influport.in/name with reach across 7 platforms, audience breakdown, brand case studies with results, and a rate card in rupees.",
-      "AI Creator Studio: video ideas, hooks, scripts and captions in English, Hindi or Hinglish, with daily limits per plan.",
-      "A brand inquiry inbox with budget and package fields and spam protection, plus a print-ready A4 media kit.",
-      "Pro subscriptions through Razorpay (UPI, cards, net banking), a database hosted in India, and no ads or tracking cookies.",
-    ],
-    metrics: [
-      { v: "~10 min", k: "to publish a page" },
-      { v: "EN · HI", k: "+ Hinglish AI studio" },
-      { v: "₹0 / ₹399", k: "free and Pro plans" },
-    ],
-    tagsLabel: "What I own",
-    tags: ["Product", "Design", "Full-stack", "LLM features", "Payments", "Deployment"],
-    url: "https://influport.in",
-    cta: "Open influport.in",
-    links: [],
-    shot: { src: "/shots/influport.png", alt: "InfluPort home page: One link that wins you brand deals" },
-  },
-  {
-    id: "voice",
-    depth: 2,
-    side: -1,
     accent: "signal",
     badge: "Production · Live demo",
     kind: "Voice AI · client: Consiva AI",
@@ -151,8 +164,10 @@ export const projects: Project[] = [
   },
   {
     id: "rag",
-    depth: 3,
-    side: 1,
+    label: "RAG",
+    short: "A compliance assistant that cites its sources",
+    depth: 2,
+    side: -1,
     accent: "signal",
     badge: "Production · Live demo",
     kind: "RAG · client: Consiva.ai (DPDP compliance SaaS)",
@@ -184,8 +199,10 @@ export const projects: Project[] = [
   },
   {
     id: "fatmee",
-    depth: 4,
-    side: -1,
+    label: "Agentic AI",
+    short: "FATMEE: an agent that plans, acts and asks first",
+    depth: 3,
+    side: 1,
     accent: "signal",
     badge: "R&D · Open source",
     kind: "Agentic AI · own project",
@@ -213,8 +230,10 @@ export const projects: Project[] = [
   },
   {
     id: "workbench",
-    depth: 5,
-    side: 1,
+    label: "Multi-agent \u00b7 contributor",
+    short: "Gignaati Workbench",
+    depth: 4,
+    side: -1,
     accent: "signal",
     badge: "Contributor · Microsoft Store",
     kind: "Multi-agent desktop app · contributor, AI integration & agents",
@@ -242,7 +261,40 @@ export const projects: Project[] = [
     shot: { src: "/shots/workbench.png", alt: "Gignaati Workbench listing on the Microsoft Store" },
   },
   {
+    id: "influport",
+    label: "Startup \u00b7 founder",
+    short: "InfluPort",
+    depth: 5,
+    side: 1,
+    accent: "founder",
+    badge: "Founder · Live",
+    kind: "My startup · founder & sole builder",
+    title: "InfluPort: one link that wins creators brand deals",
+    summary:
+      "Indian creators get their portfolio, media kit and rupee rate card on one shareable link, plus an AI Creator Studio that plans their videos with them. I designed, built and run the whole product myself.",
+    flow: ["Creator signs up", "Page live in ~10 min", "Shares one link", "Brand sends a brief", "Deal closes on WhatsApp"],
+    built: [
+      "Creator pages at influport.in/name with reach across 7 platforms, audience breakdown, brand case studies with results, and a rate card in rupees.",
+      "AI Creator Studio: video ideas, hooks, scripts and captions in English, Hindi or Hinglish, with daily limits per plan.",
+      "A brand inquiry inbox with budget and package fields and spam protection, plus a print-ready A4 media kit.",
+      "Pro subscriptions through Razorpay (UPI, cards, net banking), a database hosted in India, and no ads or tracking cookies.",
+    ],
+    metrics: [
+      { v: "~10 min", k: "to publish a page" },
+      { v: "EN · HI", k: "+ Hinglish AI studio" },
+      { v: "₹0 / ₹399", k: "free and Pro plans" },
+    ],
+    tagsLabel: "What I own",
+    tags: ["Product", "Design", "Full-stack", "LLM features", "Payments", "Deployment"],
+    url: "https://influport.in",
+    cta: "Open influport.in",
+    links: [],
+    shot: { src: "/shots/influport.png", alt: "InfluPort home page: One link that wins you brand deals" },
+  },
+  {
     id: "freelance",
+    label: "Freelance",
+    short: "A B2B lead-generation website",
     depth: 6,
     side: -1,
     accent: "freelance",
@@ -309,20 +361,6 @@ export const lab = [
   },
 ];
 
-export const principles = [
-  { title: "Numbers before claims", body: "Every system ships with a test set and measured results." },
-  { title: "Rules live in code", body: "The model handles language. Code enforces your business rules." },
-  { title: "People approve what goes out", body: "Anything that acts on the outside world can wait for a person's OK." },
-];
-
-export const process = [
-  { title: "Scope", body: "A free 30-minute call, then fixed deliverables, timeline and price in writing." },
-  { title: "Build", body: "Working software every week, not slides." },
-  { title: "Evaluate", body: "A test set from your real questions or calls, scored before launch." },
-  { title: "Deploy", body: "Docker, monitoring, alerts and rate limits. Production, not a notebook." },
-  { title: "Hand over", body: "Docs, a walkthrough for your team, and support if you want it." },
-];
-
 /** The three things I want to be hired for. Each points at the work that proves it. */
 export const competencies = [
   {
@@ -330,18 +368,18 @@ export const competencies = [
     title: "AI agents & agentic systems",
     body: "Agents that plan, call tools and finish real tasks, single or multi-agent, with business rules enforced in code and a person approving anything consequential.",
     proof: [
-      { label: "FATMEE", href: "#fatmee" },
-      { label: "Gignaati Workbench", href: "#workbench" },
-      { label: "Voice agent", href: "#voice" },
+      { label: "FATMEE", href: "/projects/#fatmee" },
+      { label: "Gignaati Workbench", href: "/projects/#workbench" },
+      { label: "Voice agent", href: "/projects/#voice" },
     ],
   },
   {
     no: "02",
     title: "AI system design",
-    body: "Architecture for real-time and retrieval systems: latency budgets, streaming, cloud vs. self-hosted inference, evaluation sets before launch, and monitoring after it.",
+    body: "Architecture for real-time and retrieval systems: latency and cost budgets, streaming, self-hosted vs. API inference, evaluation sets before launch, and monitoring after it.",
     proof: [
-      { label: "Voice on NVIDIA GB10", href: "#lab" },
-      { label: "RAG with evals", href: "#rag" },
+      { label: "Voice on NVIDIA GB10", href: "/projects/#lab" },
+      { label: "RAG with evals", href: "/projects/#rag" },
     ],
   },
   {
@@ -349,8 +387,8 @@ export const competencies = [
     title: "Full-stack AI development",
     body: "From the model to the product people pay for: Python and FastAPI back ends, React and Next.js front ends, databases, payments and deployment.",
     proof: [
-      { label: "InfluPort", href: "#influport" },
-      { label: "Freelance build", href: "#freelance" },
+      { label: "InfluPort", href: "/projects/#influport" },
+      { label: "RAG API + widget", href: "/projects/#rag" },
     ],
   },
 ];
@@ -362,11 +400,11 @@ export const skills = [
   },
   {
     group: "LLMs & retrieval",
-    items: ["OpenAI", "Gemini", "Local LLMs on NVIDIA GB10", "Structured outputs", "RAG pipelines", "bge-m3 / MiniLM", "ChromaDB", "FAISS", "Pinecone", "Grounding checks"],
+    items: ["Qwen (open-weight)", "Fine-tuning", "OpenAI", "Gemini", "Local LLMs on NVIDIA GB10", "Structured outputs", "RAG pipelines", "bge-m3 / MiniLM", "ChromaDB", "FAISS", "Pinecone", "Grounding checks"],
   },
   {
     group: "System design & MLOps",
-    items: ["Streaming (WebSocket, SSE)", "Latency & cost budgets", "Self-hosted inference", "Evaluation sets", "Docker", "nginx", "Monitoring & rate limits"],
+    items: ["Self-hosted inference", "Streaming (WebSocket, SSE)", "Latency & cost budgets", "Data privacy", "Evaluation sets", "Docker", "nginx", "Monitoring & rate limits"],
   },
   {
     group: "Voice AI",
@@ -388,28 +426,21 @@ export const experience = [
     title: "Founder & sole builder",
     org: "InfluPort",
     body: "Built and run a live creator-business platform: portfolios, media kits, brand inquiries, an AI Creator Studio and paid plans.",
-    href: "#influport",
+    href: "/projects/#influport",
   },
   {
     when: "Jul 2026 – present",
     title: "AI/ML Engineer Intern",
     org: "Swaran Soft Support Solutions",
     body: "Shipped a real-time voice agent and a production RAG assistant for Consiva, each with evaluation before release.",
-    href: "#voice",
+    href: "/projects/#voice",
   },
   {
     when: "2026",
     title: "Contributor, AI integration & agents",
     org: "Gignaati Workbench",
     body: "Working on the AI integration and multi-agent layer of a desktop AI coworker that's live on the Microsoft Store.",
-    href: "#workbench",
-  },
-  {
-    when: "2026",
-    title: "Freelance web build",
-    org: "Innovations Demandify & Supply",
-    body: "Designed and shipped a lead-generation website for a New Delhi B2B supplier: category pages, catalogues, quote form and WhatsApp funnel.",
-    href: "#freelance",
+    href: "/projects/#workbench",
   },
   {
     when: "2022 – 2026",
@@ -427,10 +458,10 @@ export const experience = [
 
 export const quickFacts = [
   { k: "Role", v: "AI Engineer: agents, AI system design, full-stack AI" },
-  { k: "Open to", v: "Full-time AI engineering roles · freelance & contract" },
+  { k: "Open to", v: "AI Engineer · Agentic AI · AI Automation · Full-stack AI roles" },
   { k: "Building", v: "InfluPort (founder) · Swaran Soft (AI/ML)" },
   { k: "Strongest proof", v: "96% relevant retrieval, 95% grounded answers" },
   { k: "Education", v: "B.Tech CSE, Integral University · First Division, 2026" },
   { k: "Based in", v: "Lucknow, India · IST" },
-  { k: "Works with", v: "Teams in the US, UK and India" },
+  { k: "Focus", v: "Security, latency and cost-efficient AI" },
 ];

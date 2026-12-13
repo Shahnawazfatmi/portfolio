@@ -36,7 +36,7 @@ export default function ShotFrame({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`block overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] ${className}`}
+      className={`shot-reveal block overflow-hidden rounded-xl border border-line bg-surface shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] ${className}`}
       style={{ aspectRatio: String(SHOT_ASPECT) }}
     >
       <canvas ref={ref} role="img" aria-label={`${alt}. Opens the live site.`} className="h-full w-full" />

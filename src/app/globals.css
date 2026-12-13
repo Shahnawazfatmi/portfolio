@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /* "Forward pass": the page is a flight through a neural network.
-   Near-black stage, phosphor-lime signal, cyan neurons, coral for the founder story.
-   Extra-wide display type, mono layer readouts, glass cards over the 3D. */
+   Near-black stage, one lime accent, calm type and generous space.
+   Cards are near-solid so text stays crisp over the 3D. */
 :root {
   --bg: #05070a;
   --surface: #0a0e13;
@@ -73,35 +73,35 @@
 
   .display {
     font-family: var(--font-display);
-    font-stretch: 118%;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
   }
   .label {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     color: var(--muted);
   }
 
   /* Glass card that sits over the 3D network */
   .glass {
-    background: color-mix(in srgb, var(--bg) 66%, transparent);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
-    backdrop-filter: blur(16px) saturate(1.2);
-    border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-    border-radius: 22px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+    border-radius: 20px;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 0.55em;
-    font-weight: 600;
-    font-size: 0.98rem;
-    padding: 0.85em 1.3em;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.8em 1.35em;
     border-radius: 999px;
     border: 1px solid transparent;
     transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
@@ -126,6 +126,66 @@
     white-space: nowrap;
   }
 }
+
+/* Blinking caret after the typed role in the hero */
+.caret {
+  display: inline-block;
+  width: 0.07em;
+  height: 0.88em;
+  margin-left: 0.08em;
+  vertical-align: -0.06em;
+  background: var(--signal);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Phones and tablets: project screenshots tilt up into place in 3D as they scroll in.
+   Browsers without scroll-driven animations just show them flat. */
+@supports (animation-timeline: view()) {
+  .shot-reveal {
+    transform-origin: 50% 100%;
+    animation: shot-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes shot-reveal {
+  from { transform: perspective(900px) rotateX(28deg) translateY(36px) scale(0.9); opacity: 0.25; }
+  to { transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
+}
+
+/* Sections and cards fade up as they scroll into view.
+   Browsers without scroll-driven animations show them straight away. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A signal travelling along the approach pipeline */
+.flow-dot { animation: flow-x 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.flow-dot-v { animation: flow-y 4.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes flow-x {
+  0% { left: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes flow-y {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
 
 @keyframes pulse-dot { 50% { opacity: 0.3; } }
 .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
