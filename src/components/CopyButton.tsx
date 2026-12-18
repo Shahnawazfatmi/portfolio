@@ -19,7 +19,7 @@ export default function CopyButton({ text }: { text: string }) {
     <button
       type="button"
       onClick={copy}
-      className="rounded-full border border-line px-3 py-1 font-mono text-[0.7rem] text-ink transition-colors hover:border-ink"
+      className="kicker min-h-9 border border-ink px-3 transition-colors hover:bg-ink hover:text-paper"
     >
       {label}
     </button>

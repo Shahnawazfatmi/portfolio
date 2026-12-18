@@ -16,46 +16,33 @@ export const site = {
   formspree: "maeelgpa",
   portrait: "/me/portrait.jpg",
   avatar: "/me/avatar.webp",
-  location: "Lucknow, India",
+  location: "Gurugram, India",
   timezone: "IST (UTC+5:30)",
 };
 
-/**
- * Each page is a forward pass through a neural network. Each section is a layer,
- * and `depth` is how far the 3D camera has flown when that section is centred.
- */
-export type Layer = { id: string; depth: number; name: string };
-
-/** Home: a short flight. */
-export const homeLayers: Layer[] = [
-  { id: "top", depth: 0, name: "input" },
-  { id: "approach", depth: 1, name: "approach" },
-  { id: "work", depth: 2, name: "projects" },
-  { id: "stack", depth: 3, name: "skills" },
-  { id: "about", depth: 4, name: "about" },
-  { id: "contact", depth: 5, name: "output" },
-];
-
-/** /projects: one layer per project, then research. */
-export const projectLayers: Layer[] = [
-  { id: "top", depth: 0, name: "index" },
-  { id: "voice", depth: 1, name: "voice" },
-  { id: "rag", depth: 2, name: "retrieval" },
-  { id: "fatmee", depth: 3, name: "agents" },
-  { id: "workbench", depth: 4, name: "multi-agent" },
-  { id: "influport", depth: 5, name: "founder" },
-  { id: "freelance", depth: 6, name: "freelance" },
-  { id: "lab", depth: 7, name: "research" },
-  { id: "hire", depth: 8, name: "output" },
-];
-
-export const depthIn = (layers: Layer[], id: string) => layers.find((l) => l.id === id)!.depth;
-export const lastDepth = (layers: Layer[]) => layers[layers.length - 1].depth;
+/** The newspaper the site is set as. */
+export const paper = {
+  name: "The Daily Inference",
+  motto: "Production AI, built and shipped",
+  /** Headlines that run along the ticker under the masthead. */
+  ticker: [
+    "Open to full-time AI engineering roles",
+    "Consiva voice agent answers a live phone line",
+    "RAG assistant reaches 96% retrieval relevance",
+    "Gignaati Workbench live on the Microsoft Store",
+    "InfluPort, founded and built end to end",
+    "Fine-tuned Qwen models served on our own GPUs",
+    "Self-hosted voice stack running on an NVIDIA GB10",
+  ],
+};
 
 export const nav = [
+  { href: "/#top", label: "Front page" },
   { href: "/projects/", label: "Projects" },
+  { href: "/#approach", label: "Approach" },
   { href: "/#stack", label: "Skills" },
-  { href: "/#about", label: "About" },
+  { href: "/#about", label: "Profile" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 /** What I'm open to. Shown in the hero, About and Contact. */
@@ -108,9 +95,6 @@ export type Project = {
   /** For the short cards on the home page. */
   label: string;
   short: string;
-  depth: number;
-  /** Which side of the screen the 3D window sits on. The text card takes the other side. */
-  side: 1 | -1;
   accent: "signal" | "founder" | "freelance";
   badge: string;
   kind: string;
@@ -121,7 +105,7 @@ export type Project = {
   metrics: { v: string; k: string }[];
   tagsLabel: string;
   tags: string[];
-  /** Opened when the 3D window or the main button is clicked. */
+  /** Opened when the screenshot or the main button is clicked. */
   url: string;
   cta: string;
   links: { href: string; label: string }[];
@@ -129,14 +113,12 @@ export type Project = {
   shot: { src: string; alt: string; crop?: [number, number, number, number] };
 };
 
-/** Every project, in the order the camera flies through them on /projects. */
+/** Every project, in the order they run on /projects. */
 export const projects: Project[] = [
   {
     id: "voice",
     label: "Voice AI",
     short: "A phone agent that books appointments",
-    depth: 1,
-    side: 1,
     accent: "signal",
     badge: "Production · Live demo",
     kind: "Voice AI · client: Consiva AI",
@@ -166,8 +148,6 @@ export const projects: Project[] = [
     id: "rag",
     label: "RAG",
     short: "A compliance assistant that cites its sources",
-    depth: 2,
-    side: -1,
     accent: "signal",
     badge: "Production · Live demo",
     kind: "RAG · client: Consiva.ai (DPDP compliance SaaS)",
@@ -201,8 +181,6 @@ export const projects: Project[] = [
     id: "fatmee",
     label: "Agentic AI",
     short: "FATMEE: an agent that plans, acts and asks first",
-    depth: 3,
-    side: 1,
     accent: "signal",
     badge: "R&D · Open source",
     kind: "Agentic AI · own project",
@@ -232,8 +210,6 @@ export const projects: Project[] = [
     id: "workbench",
     label: "Multi-agent \u00b7 contributor",
     short: "Gignaati Workbench",
-    depth: 4,
-    side: -1,
     accent: "signal",
     badge: "Contributor · Microsoft Store",
     kind: "Multi-agent desktop app · contributor, AI integration & agents",
@@ -264,8 +240,6 @@ export const projects: Project[] = [
     id: "influport",
     label: "Startup \u00b7 founder",
     short: "InfluPort",
-    depth: 5,
-    side: 1,
     accent: "founder",
     badge: "Founder · Live",
     kind: "My startup · founder & sole builder",
@@ -295,8 +269,6 @@ export const projects: Project[] = [
     id: "freelance",
     label: "Freelance",
     short: "A B2B lead-generation website",
-    depth: 6,
-    side: -1,
     accent: "freelance",
     badge: "Freelance · Live",
     kind: "Freelance · client: Innovations Demandify & Supply, New Delhi",
@@ -462,6 +434,6 @@ export const quickFacts = [
   { k: "Building", v: "InfluPort (founder) · Swaran Soft (AI/ML)" },
   { k: "Strongest proof", v: "96% relevant retrieval, 95% grounded answers" },
   { k: "Education", v: "B.Tech CSE, Integral University · First Division, 2026" },
-  { k: "Based in", v: "Lucknow, India · IST" },
+  { k: "Based in", v: "Gurugram, India · from Patna, Bihar" },
   { k: "Focus", v: "Security, latency and cost-efficient AI" },
 ];

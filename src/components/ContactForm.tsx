@@ -12,7 +12,7 @@ const endpoint = !formspree ? "" : formspree.startsWith("http") ? formspree : `h
 type Status = { kind: "idle" | "error" | "sending" | "sent" | "mail"; text: string };
 
 const inputCls =
-  "w-full rounded-xl border border-line bg-bg/70 px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-signal focus:outline-2 focus:outline-signal aria-[invalid=true]:border-signal";
+  "w-full border-0 border-b border-ink bg-transparent px-0 py-2.5 font-serif text-base text-ink placeholder:italic placeholder:text-muted/80 transition-colors focus:border-red focus:outline-none aria-[invalid=true]:border-red";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle", text: "" });
@@ -64,20 +64,27 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="glass flex flex-col gap-5 p-6 md:p-8">
+    <form onSubmit={onSubmit} noValidate className="coupon relative flex flex-col gap-6 bg-paper p-6 pt-8 md:p-9 md:pt-10">
+      <p className="kicker absolute -top-3 left-6 flex items-center gap-2 bg-paper px-2" aria-hidden="true">
+        <span className="text-base">✂</span> Clip and send
+      </p>
+      <div className="border-b-[3px] border-double border-ink pb-4 text-center">
+        <p className="head text-[1.5rem] uppercase tracking-wide">Letter to the engineer</p>
+        <p className="caption mt-1">Arrives in my inbox. I reply within one working day.</p>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-name" className="text-sm font-semibold">Your name</label>
+          <label htmlFor="cf-name" className="label !text-[0.7rem]">Your name</label>
           <input id="cf-name" name="name" type="text" autoComplete="name" required aria-invalid={invalid.name || undefined} className={inputCls} />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-email" className="text-sm font-semibold">Email</label>
+          <label htmlFor="cf-email" className="label !text-[0.7rem]">Email</label>
           <input id="cf-email" name="email" type="email" autoComplete="email" required aria-invalid={invalid.email || undefined} className={inputCls} />
         </div>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-type" className="text-sm font-semibold">I&apos;m reaching out about</label>
+          <label htmlFor="cf-type" className="label !text-[0.7rem]">I&apos;m reaching out about</label>
           <select id="cf-type" name="type" className={inputCls}>
             <option>A full-time role</option>
             <option>A freelance project</option>
@@ -85,7 +92,7 @@ export default function ContactForm() {
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="cf-service" className="text-sm font-semibold">Area</label>
+          <label htmlFor="cf-service" className="label !text-[0.7rem]">Area</label>
           <select id="cf-service" name="service" className={inputCls}>
             <option>AI agents / agentic AI</option>
             <option>AI automation</option>
@@ -97,7 +104,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor="cf-msg" className="text-sm font-semibold">What do you need?</label>
+        <label htmlFor="cf-msg" className="label !text-[0.7rem]">What do you need?</label>
         <textarea
           id="cf-msg"
           name="message"
@@ -105,14 +112,14 @@ export default function ContactForm() {
           required
           aria-invalid={invalid.message || undefined}
           placeholder="For example: we're hiring an AI engineer to build agentic workflows for our operations team."
-          className={`${inputCls} min-h-[150px] resize-y`}
+          className="mt-1 min-h-[150px] w-full resize-y border border-ink bg-paper-2/40 px-3 py-2.5 font-serif text-base text-ink placeholder:italic placeholder:text-muted/80 transition-colors focus:border-red focus:outline-none aria-[invalid=true]:border-red"
         />
       </div>
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={status.kind === "sending"} className="btn btn-signal disabled:opacity-60">
+        <button type="submit" disabled={status.kind === "sending"} className="btn btn-ink disabled:opacity-60">
           {endpoint ? "Send message" : "Write the email"} <span aria-hidden="true">→</span>
         </button>
-        <p role="status" aria-live="polite" className={`text-sm ${status.kind === "error" ? "text-signal" : "text-muted"}`}>
+        <p role="status" aria-live="polite" className={`font-sans text-sm ${status.kind === "error" ? "text-red" : "text-muted"}`}>
           {status.text}
         </p>
       </div>

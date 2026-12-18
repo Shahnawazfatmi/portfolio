@@ -1,16 +1,21 @@
 import Link from "next/link";
+import { paper } from "@/lib/content";
 
 export default function NotFound() {
   return (
-    <main id="main" className="grid min-h-[100svh] place-items-center bg-[radial-gradient(ellipse_at_50%_40%,#0d1710_0%,#05070a_60%)]">
-      <div className="shell flex flex-col items-start gap-6">
-        <p className="label">
-          <span className="text-signal">error_404</span> // this neuron didn&apos;t fire
+    <main id="main" className="page grid min-h-[100svh] place-items-center py-16">
+      <div className="flex max-w-[640px] flex-col items-center gap-5 text-center">
+        <Link href="/" className="masthead text-[clamp(2.4rem,8vw,4rem)]">
+          {paper.name}
+        </Link>
+        <div className="rule-double w-full" />
+        <p className="kicker text-red">Correction</p>
+        <h1 className="headline text-[clamp(2.2rem,6vw,3.6rem)]">This page does not exist.</h1>
+        <p className="deck text-[1.15rem]">
+          An earlier edition may have linked here in error. The work, skills and contact details are on the front page.
         </p>
-        <h1 className="display text-[clamp(2.6rem,8vw,6rem)]">Page not found.</h1>
-        <p className="max-w-[46ch] text-lg text-ink/75">The page you followed doesn&apos;t exist. The work, the startup and the contact form are all on the home page.</p>
-        <Link href="/" className="btn btn-signal">
-          Back to the start <span aria-hidden="true">→</span>
+        <Link href="/" className="btn btn-ink">
+          Back to the front page
         </Link>
       </div>
     </main>

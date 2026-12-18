@@ -1,201 +1,223 @@
+import AgentTrace from "@/components/AgentTrace";
 import ContactForm from "@/components/ContactForm";
 import CopyButton from "@/components/CopyButton";
-import Experience from "@/components/Experience";
+import CountUp from "@/components/CountUp";
 import Ext from "@/components/Ext";
-import LayerRail from "@/components/LayerRail";
+import { InkIn, SectionBar, Ticker } from "@/components/Paper";
+import PaperIntro from "@/components/PaperIntro";
 import RoleRotator from "@/components/RoleRotator";
-import { LayerTag, SectionHead } from "@/components/Sections";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import {
-  approach,
-  availability,
-  competencies,
-  depthIn,
-  experience,
-  heroReadout,
-  homeLayers as L,
-  lastDepth,
-  quickFacts,
-  site,
-  skills,
-} from "@/lib/content";
+import { approach, availability, competencies, experience, heroReadout, projects, quickFacts, site, skills } from "@/lib/content";
 
-const D = (id: string) => depthIn(L, id);
+/* ---------------------------------------------------------------- front page */
 
-/* ---------------------------------------------------------------- hero */
-
-function Portrait() {
+function PositionWanted() {
   return (
-    <figure className="relative order-first mx-auto w-full max-w-[230px] sm:max-w-[290px] lg:order-none lg:max-w-[360px]">
-      {/* soft light behind the photo */}
-      <div
-        aria-hidden="true"
-        className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,rgba(196,242,91,0.16),rgba(106,215,255,0.06)_60%,transparent)] blur-2xl"
-      />
-      <div className="relative rounded-[30px] p-px [background:linear-gradient(160deg,rgba(196,242,91,0.65),rgba(255,255,255,0.07)_42%,rgba(106,215,255,0.4))] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.95)]">
-        <div className="overflow-hidden rounded-[29px] bg-surface">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={site.portrait}
-            alt="Shahnawaz Akhtar Fatmee in a dark suit"
-            width={1003}
-            height={1254}
-            fetchPriority="high"
-            className="block aspect-[4/5] w-full object-cover"
-          />
-        </div>
+    <aside className="box flex flex-col gap-4 p-5" aria-labelledby="wanted">
+      <p className="kicker text-red">Classified</p>
+      <h2 id="wanted" className="head -mt-2 border-b border-ink pb-3 text-[1.6rem] uppercase tracking-wide">
+        Position wanted
+      </h2>
+      <p className="font-sans text-[0.8rem] uppercase tracking-[0.12em] text-muted">Seeking a full-time role as</p>
+      <p className="head -mt-2 min-h-[2.5em] text-[1.7rem] leading-[1.15] [perspective:600px]">
+        <span className="sr-only">{availability.roles.join(", ")}</span>
+        <RoleRotator roles={availability.roles} />
+      </p>
+      <p className="copy !text-[0.95rem] !leading-relaxed">
+        Ships production AI: agents, RAG and voice. Owns systems from design to deployment. Remote-ready, based in{" "}
+        {site.location}.
+      </p>
+      <div className="flex flex-col gap-2">
+        <a href="#contact" className="btn btn-ink">
+          Hire me
+        </a>
+        <a href={site.resume} download className="btn btn-line">
+          Résumé (PDF)
+        </a>
       </div>
-      <figcaption
-        data-solid
-        className="glass absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap !rounded-full px-4 py-2 text-sm text-ink/85"
-      >
-        <svg viewBox="0 0 24 24" className="size-4 fill-none stroke-signal" strokeWidth="1.8" aria-hidden="true">
-          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
-          <circle cx="12" cy="9.5" r="2.5" />
-        </svg>
-        {site.location} · Remote-ready
-      </figcaption>
-    </figure>
+    </aside>
   );
 }
 
-function Hero() {
+function ByTheNumbers() {
   return (
-    <section id="top" data-depth={0} className="relative flex min-h-[100svh] items-center pb-28 pt-32">
-      <div className="shell grid items-center gap-16 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-20">
-        <div className="flex flex-col gap-8">
-          <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-signal/30 bg-signal/[0.07] px-3.5 py-1.5 text-sm text-ink/90">
-            <span className="pulse-dot inline-block size-2 shrink-0 rounded-full bg-signal" aria-hidden="true" />
-            {availability.status}
-          </p>
-
-          <h1 className="@container flex flex-col gap-3">
-            <span className="text-xl font-medium text-ink/75 md:text-2xl">Hi, I&apos;m {site.name}</span>
-            <span className="sr-only">: {availability.roles.join(", ")}</span>
-            {/* sized to the column, so the longest role still fits on one line */}
-            <span className="display min-h-[1.1em] text-[clamp(1.6rem,8.8cqi,4.6rem)] !leading-[1.05]">
-              <RoleRotator roles={availability.roles} />
-            </span>
-          </h1>
-
-          <div className="flex max-w-[58ch] flex-col gap-3">
-            <p className="text-lg leading-relaxed text-ink/70 md:text-xl md:leading-relaxed">{availability.pitch}</p>
-            <p className="text-sm text-muted">{availability.now}</p>
+    <section aria-labelledby="numbers" className="flex flex-col">
+      <h2 id="numbers" className="kicker border-b border-ink pb-2">
+        By the numbers
+      </h2>
+      <dl className="flex flex-col">
+        {heroReadout.map((r) => (
+          <div key={r.k} className="flex items-baseline justify-between gap-3 border-b border-hair py-3">
+            <dt className="font-sans text-[0.82rem] text-ink-2">{r.k}</dt>
+            <dd className="headline flex items-baseline gap-1.5 text-[1.7rem] tabular-nums">
+              <span className="text-[0.55em] text-red" aria-hidden="true">
+                ▲
+              </span>
+              <CountUp value={r.v} />
+            </dd>
           </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a href="#contact" className="btn btn-signal">
-              Hire me <span aria-hidden="true">→</span>
-            </a>
-            <a href="/projects/" className="btn btn-line">
-              Explore my projects
-            </a>
-            <a href={site.resume} download className="px-2 text-sm text-muted underline hover:text-ink">
-              Résumé (PDF)
-            </a>
-          </div>
-
-          <div className="flex flex-col gap-6 border-t border-line pt-7">
-            <dl className="flex flex-wrap gap-x-12 gap-y-5">
-              {heroReadout.map((r) => (
-                <div key={r.k} className="flex flex-col gap-0.5">
-                  <dd className="display order-1 text-2xl tabular-nums md:text-[1.75rem]">{r.v}</dd>
-                  <dt className="order-2 text-sm text-muted">{r.k}</dt>
-                </div>
-              ))}
-            </dl>
-            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.72rem] text-muted">
-              <span className="text-ink/60">Works with</span>
-              {availability.stack.map((t, i) => (
-                <span key={t} className="flex items-center gap-3">
-                  {i > 0 && <span aria-hidden="true">·</span>}
-                  {t}
-                </span>
-              ))}
-            </p>
-          </div>
-        </div>
-        <Portrait />
-      </div>
-
-      <p className="cue label absolute bottom-7 left-1/2 hidden -translate-x-1/2 whitespace-nowrap sm:block" aria-hidden="true">
-        scroll ↓
-      </p>
+        ))}
+      </dl>
+      <p className="caption pt-2">Measured on the Consiva systems before release.</p>
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- approach */
-
-const PILLAR_ICONS: Record<string, React.ReactNode> = {
-  security: <path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Zm-3 9 2 2 4-4" />,
-  latency: <path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" />,
-  cost: (
-    <>
-      <path d="M4 17 9.5 11l3.5 3.5L20 7" />
-      <path d="M15 7h5v5" />
-    </>
-  ),
-};
-
-function Approach() {
+function InsideEdition() {
   return (
-    <section id="approach" data-depth={D("approach")} className="py-32 md:py-44">
-      <div className="shell">
-        <div className="reveal">
-          <SectionHead layers={L} depth={D("approach")} title={approach.title} intro={approach.intro} />
-        </div>
+    <nav aria-labelledby="inside" className="flex flex-col">
+      <h2 id="inside" className="kicker border-b border-ink pb-2">
+        Inside this edition
+      </h2>
+      <ol className="flex flex-col">
+        {projects.map((p, i) => (
+          <li key={p.id} className="border-b border-hair">
+            <a href={`/projects/#${p.id}`} className="group flex items-baseline justify-between gap-3 py-2.5">
+              <span className="head text-[1rem] leading-snug transition-colors group-hover:text-red">{p.short}</span>
+              <span className="label shrink-0 !text-[0.7rem]">B{i + 1}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <a href="/projects/" className="link mt-3 font-sans text-[0.82rem] font-semibold">
+        All projects, page B1 →
+      </a>
+    </nav>
+  );
+}
 
-        {/* open model → fine-tune → own servers → result, with a signal running through it */}
-        <div data-solid className="glass reveal px-7 py-8 md:px-10">
-          <div className="relative">
-            <div aria-hidden="true" className="absolute bottom-3 left-3 top-3 w-px bg-line md:hidden">
-              <span className="flow-dot-v absolute left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal shadow-[0_0_14px_3px_rgba(196,242,91,0.6)]" />
-            </div>
-            <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-3 hidden h-px bg-line md:block">
-              <span className="flow-dot absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal shadow-[0_0_14px_3px_rgba(196,242,91,0.6)]" />
-            </div>
-            <ol className="relative grid gap-7 md:grid-cols-4 md:gap-4">
-              {approach.pipeline.map((step, i) => {
-                const last = i === approach.pipeline.length - 1;
-                return (
-                  <li key={step} className="flex items-center gap-4 md:flex-col md:gap-3 md:text-center">
-                    <span
-                      className={`grid size-6 shrink-0 place-items-center rounded-full border font-mono text-[0.62rem] ${
-                        last ? "border-signal bg-signal text-signal-ink" : "border-signal/50 bg-surface text-signal"
-                      }`}
-                    >
-                      {i + 1}
-                    </span>
-                    <span className={`text-[0.95rem] ${last ? "font-medium text-ink" : "text-ink/75"}`}>{step}</span>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </div>
+function FrontPage() {
+  const [now, also] = availability.now.split(" · ");
+  return (
+    <section id="top" className="page pb-16 pt-8 md:pb-24">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-0">
+        {/* lead story */}
+        <article className="lg:col-span-6 lg:col-start-4 lg:border-x lg:border-hair lg:px-8">
+          <p className="kicker text-red">Exclusive · Available for hire</p>
+          <h1 className="headline mt-3 text-[clamp(2.4rem,5.2vw,4.1rem)]">
+            <InkIn text="AI Engineer Ships Voice Agents, RAG and Agentic Systems to Production" />
+          </h1>
+          <p className="deck mt-5 text-[1.18rem] md:text-[1.28rem]">{availability.pitch}</p>
+          <p className="byline mt-5 border-y border-hair py-2">
+            By <b>{site.name}</b> · AI Engineer · {site.location}
+          </p>
 
-        <div className="mt-5 grid gap-5 md:grid-cols-3">
-          {approach.pillars.map((p) => (
-            <article
-              key={p.id}
-              data-solid
-              className="glass reveal flex flex-col gap-4 p-7 transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-signal/30"
-            >
-              <span className="grid size-10 place-items-center rounded-xl border border-signal/25 bg-signal/[0.07]">
-                <svg viewBox="0 0 24 24" className="size-5 fill-none stroke-signal" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {PILLAR_ICONS[p.id]}
-                </svg>
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-semibold">{p.title}</h3>
-                <p className="text-ink/85">{p.lead}</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <figure>
+              <div className="halftone colour-on-hover aspect-[4/5]" tabIndex={0} aria-label="Portrait. Hover or focus to see it in colour.">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={site.portrait} alt={`${site.name} in a dark suit`} width={1003} height={1254} fetchPriority="high" className="h-full object-cover" />
               </div>
-              <p className="leading-relaxed text-ink/60">{p.body}</p>
-            </article>
-          ))}
+              <figcaption className="caption mt-2 border-b border-hair pb-2">
+                <b>{site.name}</b>, {now.charAt(0).toLowerCase() + now.slice(1)}. {also}.
+              </figcaption>
+            </figure>
+            <div className="copy justify">
+              <p className="dropcap">
+                <span className="dateline">GURUGRAM —</span> Shahnawaz Akhtar Fatmee, an AI engineer from Patna, Bihar,
+                builds production AI at Swaran Soft and is the founder of InfluPort, a creator-business platform he built
+                end to end.
+              </p>
+              <p>
+                A demo only has to work once, he says; a real system has to work on the thousandth call. Does the
+                assistant say &ldquo;I don&apos;t know&rdquo; when it should? How long does the caller wait? What
+                happens when a tool fails overnight?
+              </p>
+              <p>
+                He measures those things, and the figures in this edition come from that work. He is now looking for a
+                challenging role on an AI team.
+              </p>
+              <p className="!indent-0 pt-2">
+                <a href="/projects/" className="link font-sans text-[0.85rem] font-semibold">
+                  Continued in Projects, page B1 →
+                </a>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* left rail */}
+        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-2 lg:order-first lg:col-span-3 lg:flex lg:pr-8">
+          <PositionWanted />
+          <ByTheNumbers />
         </div>
+
+        {/* right rail */}
+        <div className="flex flex-col gap-8 sm:grid sm:grid-cols-2 lg:col-span-3 lg:flex lg:pl-8">
+          <AgentTrace />
+          <InsideEdition />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- opinion */
+
+function Opinion() {
+  const cost = approach.pillars.find((p) => p.id === "cost")!;
+  return (
+    <section id="approach" className="page py-16 md:py-24">
+      <SectionBar label="Opinion" note="The engineer's column" />
+      <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <article className="reveal lg:col-span-8">
+          <p className="kicker text-red">Engineering</p>
+          <h2 className="headline mt-3 text-[clamp(2rem,4.2vw,3.3rem)]">{approach.title}</h2>
+          <p className="deck mt-4 text-[1.15rem]">Why I fine-tune open models and run them on our own servers.</p>
+          <p className="byline mt-4 border-y border-hair py-2">
+            By <b>{site.name}</b>
+          </p>
+          <div className="copy justify mt-6 max-w-[68ch]">
+            <p className="dropcap">{approach.intro}</p>
+          </div>
+        </article>
+
+        <aside className="reveal flex flex-col justify-center border-y-[3px] border-ink py-8 lg:col-span-4">
+          <p className="headline text-[1.75rem] italic !leading-[1.2]">&ldquo;{cost.body.split(". ")[0]}.&rdquo;</p>
+          <p className="byline mt-4">— From the column</p>
+        </aside>
+      </div>
+
+      {/* Fig. 1: the pipeline */}
+      <figure className="reveal box mt-12 p-6 md:p-8">
+        <div className="relative">
+          <div aria-hidden="true" className="absolute bottom-4 left-[15px] top-4 w-px bg-ink/40 md:hidden">
+            <span className="flow-dot-v absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red" />
+          </div>
+          <div aria-hidden="true" className="absolute left-[15px] right-[calc(25%-15px)] top-[15px] hidden h-px bg-ink/40 md:block">
+            <span className="flow-dot absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red" />
+          </div>
+          <ol className="relative grid gap-6 md:grid-cols-4 md:gap-6">
+            {approach.pipeline.map((step, i) => {
+              const last = i === approach.pipeline.length - 1;
+              return (
+                <li key={step} className="flex items-center gap-4 md:flex-col md:items-start">
+                  <span
+                    className={`head grid size-[31px] shrink-0 place-items-center rounded-full border border-ink text-[0.95rem] ${last ? "bg-ink text-paper" : "bg-paper"}`}
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className={`head text-[1.15rem] ${last ? "" : "text-ink-2"}`}>{step}</span>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+        <figcaption className="caption mt-6 border-t border-hair pt-3">
+          <b>Fig. 1</b> From an open model to private, fast, lower-cost inference.
+        </figcaption>
+      </figure>
+
+      <div className="mt-12 grid md:grid-cols-3 md:divide-x md:divide-hair">
+        {approach.pillars.map((p, i) => (
+          <article key={p.id} className={`reveal border-t border-ink py-6 md:border-t-0 md:py-0 ${i === 0 ? "md:pr-8" : i === 1 ? "md:px-8" : "md:pl-8"}`}>
+            <p className="kicker text-red">{p.title}</p>
+            <h3 className="head mt-2 text-[1.45rem]">{p.lead}</h3>
+            <p className="copy mt-3">{p.body}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -203,23 +225,27 @@ function Approach() {
 
 /* ---------------------------------------------------------------- work */
 
+const CLIPS = ["/shots/thumbs/consiva-rag.webp", "/shots/thumbs/workbench.webp", "/shots/thumbs/influport.webp"];
+
 function Work() {
   return (
-    <section id="work" data-depth={D("work")} className="py-24 md:py-32">
-      <div className="shell">
-        <a
-          href="/projects/"
-          data-solid
-          className="glass reveal group flex flex-col items-start justify-between gap-8 p-8 transition-colors duration-300 hover:border-signal/40 md:flex-row md:items-center md:p-12"
-        >
-          <div className="flex flex-col gap-4">
-            <LayerTag layers={L} depth={D("work")} />
-            <h2 className="display text-[clamp(2rem,4.2vw,3.4rem)]">Explore my work</h2>
-            <p className="text-lg text-ink/60">Every project opens live.</p>
-          </div>
-          <span className="btn btn-signal shrink-0">
-            View all projects <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-          </span>
+    <section id="work" className="page py-16 md:py-24">
+      <SectionBar label="Section B · Technology" note="Six projects, each one live" />
+      <div className="reveal mt-10 grid items-center gap-10 lg:grid-cols-12">
+        <div className="flex flex-col items-start gap-5 lg:col-span-4">
+          <h2 className="headline text-[clamp(2.2rem,4.6vw,3.6rem)]">Explore my work</h2>
+          <p className="deck text-[1.15rem]">Every project, reported in full. Click any one to open it live.</p>
+          <a href="/projects/" className="btn btn-ink">
+            Read Section B →
+          </a>
+        </div>
+        <a href="/projects/" className="grid grid-cols-3 gap-4 lg:col-span-8" aria-label="View all projects">
+          {CLIPS.map((src, i) => (
+            <span key={src} className={`halftone colour-on-hover border border-ink ${i === 1 ? "lg:-translate-y-4" : ""}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="" width={720} height={450} loading="lazy" className="aspect-[4/3] object-cover object-top" />
+            </span>
+          ))}
         </a>
       </div>
     </section>
@@ -228,77 +254,71 @@ function Work() {
 
 /* ---------------------------------------------------------------- skills */
 
-function Stack() {
+function Classifieds() {
   return (
-    <section id="stack" data-depth={D("stack")} className="py-32 md:py-44">
-      <div className="shell">
-        <div className="reveal">
-          <SectionHead layers={L} depth={D("stack")} title="Skills" intro="What I bring to an AI team, each backed by live work." />
-        </div>
+    <section id="stack" className="page py-16 md:py-24">
+      <SectionBar label="Classifieds" note="Skills & services" />
+      <h2 className="sr-only">Skills</h2>
 
-        <div className="grid gap-5 lg:grid-cols-3">
-          {competencies.map((c) => (
-            <article key={c.no} data-solid className="glass reveal flex flex-col gap-4 p-7">
-              <span className="font-mono text-xs text-signal">{c.no}</span>
-              <h3 className="text-xl font-semibold leading-snug">{c.title}</h3>
-              <p className="leading-relaxed text-ink/65">{c.body}</p>
-              <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-line pt-4 text-sm">
-                <span className="text-muted">Proven in</span>
-                {c.proof.map((p) => (
-                  <a key={p.href + p.label} href={p.href} className="text-ink/85 underline decoration-line underline-offset-4 hover:text-signal hover:decoration-signal">
-                    {p.label}
-                  </a>
-                ))}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <dl data-solid className="glass reveal mt-5 flex flex-col px-7">
-          {skills.map((s, i) => (
-            <div key={s.group} className={`grid gap-1.5 py-5 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8 ${i ? "border-t border-line" : ""}`}>
-              <dt className="font-medium">{s.group}</dt>
-              <dd className="leading-relaxed text-ink/65">{s.items.join(" · ")}</dd>
-            </div>
-          ))}
-        </dl>
+      <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {competencies.map((c) => (
+          <article key={c.no} className="reveal box flex flex-col p-6">
+            <h3 className="head border-b-[3px] border-double border-ink pb-3 text-center text-[1.35rem] uppercase tracking-wide">{c.title}</h3>
+            <p className="copy mt-4">{c.body}</p>
+            <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 border-t border-hair pt-3 font-sans text-[0.82rem]">
+              <span className="text-muted">Proven in:</span>
+              {c.proof.map((p) => (
+                <a key={p.href + p.label} href={p.href} className="link font-semibold">
+                  {p.label}
+                </a>
+              ))}
+            </p>
+          </article>
+        ))}
       </div>
+
+      <dl className="reveal mt-12 gap-8 [column-rule:1px_solid_var(--hair)] sm:columns-2 lg:columns-3">
+        {skills.map((s) => (
+          <div key={s.group} className="mb-6 break-inside-avoid border-t border-ink pt-3">
+            <dt className="kicker">{s.group}</dt>
+            <dd className="copy mt-1.5 !text-[0.98rem]">{s.items.join(" · ")}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
 
-/* ---------------------------------------------------------------- about + contact */
+/* ---------------------------------------------------------------- profile */
 
-function About() {
+function Profile() {
   return (
-    <section id="about" data-depth={D("about")} className="py-32 md:py-44">
-      <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
-        <div className="flex flex-col">
-          <SectionHead layers={L} depth={D("about")} title="I care about what happens after the demo." />
-          <div className="-mt-6 flex max-w-[62ch] flex-col gap-5 text-lg leading-relaxed md:-mt-10">
-            <p className="text-ink/80">
-              I&apos;m an AI engineer from Lucknow, India. I build production AI at Swaran Soft, and I&apos;m building
-              InfluPort, my own startup, end to end.
-            </p>
-            <p className="text-ink/60">
-              A demo only has to work once. A real system has to work on the thousandth call. Does the assistant say
-              &quot;I don&apos;t know&quot; when it should? How long does the caller wait? What happens when a tool fails
-              overnight? I measure those things, and the numbers on this site come from that work.
-            </p>
-          </div>
+    <section id="about" className="page py-16 md:py-24">
+      <SectionBar label="Profile" note="The record" />
+      <div className="mt-10 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+          <h2 className="headline reveal text-[clamp(2rem,4.2vw,3.3rem)]">I care about what happens after the demo.</h2>
+          <p className="deck reveal mt-4 text-[1.15rem]">
+            An AI engineer from Patna, Bihar, now based in Gurugram, building production AI at Swaran Soft and his own
+            startup, InfluPort.
+          </p>
 
-          <ol data-solid className="glass reveal mt-12 flex flex-col px-7">
-            {experience.map((e, i) => (
-              <li key={e.title} className={`grid gap-2 py-6 md:grid-cols-[140px_minmax(0,1fr)] md:gap-6 ${i ? "border-t border-line" : ""}`}>
-                <p className="text-sm text-muted md:pt-0.5">{e.when}</p>
-                <div className="flex flex-col gap-1.5">
-                  <h3 className="font-semibold leading-snug">
-                    {e.title} <span className="font-normal text-muted">· {e.org}</span>
+          <ol className="timeline reveal relative mt-10 flex flex-col">
+            <span aria-hidden="true" className="absolute bottom-6 left-0 top-7 w-px bg-hair">
+              <span className="tl-fill absolute inset-0 origin-top bg-red" />
+            </span>
+            {experience.map((e) => (
+              <li key={e.title} className="relative grid gap-2 border-t border-ink py-6 pl-8 md:grid-cols-[140px_minmax(0,1fr)] md:gap-8">
+                <span aria-hidden="true" className="absolute left-[-4px] top-[30px] size-[9px] rounded-full border border-ink bg-paper" />
+                <p className="label md:pt-1">{e.when}</p>
+                <div className="flex flex-col gap-2">
+                  <h3 className="head text-[1.25rem]">
+                    {e.title} <span className="font-serif font-normal italic text-muted">· {e.org}</span>
                   </h3>
-                  <p className="text-[0.95rem] leading-relaxed text-ink/65">
+                  <p className="copy">
                     {e.body}{" "}
                     {e.href && (
-                      <a href={e.href} className="whitespace-nowrap text-signal hover:underline">
+                      <a href={e.href} className="link whitespace-nowrap font-sans text-[0.85rem] font-semibold">
                         See it →
                       </a>
                     )}
@@ -309,21 +329,17 @@ function About() {
                       href={e.credential.full}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group mt-3 flex max-w-[440px] items-center gap-4 rounded-xl border border-line p-2.5 pr-4 transition-colors hover:border-signal/50"
+                      className="group mt-3 flex max-w-[460px] -rotate-1 items-center gap-4 border border-ink bg-paper p-3 pr-5 shadow-[4px_5px_0_rgba(22,19,15,0.18)] transition-transform hover:rotate-0"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={e.credential.thumb}
-                        alt={e.credential.alt}
-                        width={600}
-                        height={392}
-                        loading="lazy"
-                        className="w-28 shrink-0 rounded-md border border-line object-cover md:w-36"
-                      />
+                      <span className="halftone colour-on-hover w-28 shrink-0 md:w-36">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={e.credential.thumb} alt={e.credential.alt} width={600} height={392} loading="lazy" />
+                      </span>
                       <span className="flex flex-col gap-1">
-                        <span className="text-sm font-medium">B.Tech degree, First Division</span>
-                        <span className="text-xs text-muted">{e.credential.caption}</span>
-                        <span className="text-sm text-signal group-hover:underline">View certificate ↗</span>
+                        <span className="kicker text-red">Clipping</span>
+                        <span className="head text-[1rem]">B.Tech degree, First Division</span>
+                        <span className="caption">{e.credential.caption}</span>
+                        <span className="font-sans text-[0.8rem] font-semibold group-hover:text-red">View certificate ↗</span>
                       </span>
                     </a>
                   )}
@@ -333,26 +349,28 @@ function About() {
           </ol>
         </div>
 
-        <aside data-solid className="glass reveal flex flex-col gap-6 self-start p-7 lg:sticky lg:top-24">
-          <div className="flex items-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={site.avatar} alt="" width={56} height={56} className="size-14 rounded-2xl border border-ink/10 object-cover" />
+        <aside className="reveal box flex flex-col gap-5 self-start p-6 lg:sticky lg:top-20 lg:col-span-4">
+          <div className="flex items-center gap-4 border-b border-ink pb-4">
+            <span className="halftone size-[64px] shrink-0 rounded-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={site.avatar} alt="" width={64} height={64} className="size-full object-cover" />
+            </span>
             <div>
-              <p className="font-semibold">{site.name}</p>
-              <p className="text-sm text-muted">AI Engineer · Founder, InfluPort</p>
+              <p className="kicker text-red">Fact file</p>
+              <p className="head text-[1.15rem]">{site.name}</p>
             </div>
           </div>
           <dl className="flex flex-col">
             {quickFacts.map((f) => (
-              <div key={f.k} className="grid gap-1 border-t border-line py-3.5 sm:grid-cols-[110px_minmax(0,1fr)] sm:gap-4">
-                <dt className="text-sm text-muted">{f.k}</dt>
-                <dd className="text-[0.95rem] text-ink/85">{f.v}</dd>
+              <div key={f.k} className="grid gap-1 border-b border-hair py-3 last:border-0 sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-4">
+                <dt className="label !text-[0.7rem] sm:pt-0.5">{f.k}</dt>
+                <dd className="text-[0.95rem] leading-snug">{f.v}</dd>
               </div>
             ))}
           </dl>
-          <div className="flex flex-wrap gap-3">
-            <a href={site.resume} download="Shahnawaz_Akhtar_Fatmee_Resume.pdf" className="btn btn-signal">
-              Download résumé
+          <div className="flex flex-wrap gap-2">
+            <a href={site.resume} download="Shahnawaz_Akhtar_Fatmee_Resume.pdf" className="btn btn-ink">
+              Résumé
             </a>
             <Ext href={site.linkedin} className="btn btn-line">
               LinkedIn
@@ -364,53 +382,47 @@ function About() {
   );
 }
 
-function Contact() {
-  return (
-    <section id="contact" data-depth={D("contact")} className="py-32 md:py-44">
-      <div className="shell grid items-start gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-        <div className="flex flex-col gap-7">
-          <LayerTag layers={L} depth={D("contact")} />
-          <h2 className="display text-[clamp(2.2rem,4.6vw,3.6rem)]">Let&apos;s work together.</h2>
-          <p className="max-w-[48ch] text-lg leading-relaxed text-ink/65">
-            Hiring an AI engineer, agentic AI developer or AI automation engineer? I&apos;d like to hear about the role.
-            I reply within one working day.
-          </p>
+/* ---------------------------------------------------------------- letters */
 
-          <div data-solid className="glass reveal flex flex-col px-7 py-2">
-            <div className="flex flex-wrap items-center justify-between gap-3 py-4">
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-sm text-muted">Email</span>
-                <span className="select-all break-all font-medium">{site.email}</span>
-              </div>
-              <CopyButton text={site.email} />
-            </div>
-            <div className="flex flex-col gap-0.5 border-t border-line py-4">
-              <span className="text-sm text-muted">WhatsApp / phone</span>
-              <Ext href={site.whatsapp} className="font-medium hover:text-signal">
-                {site.phoneDisplay}
-              </Ext>
-            </div>
-            <div className="grid grid-cols-2 border-t border-line py-4">
-              <div className="flex flex-col gap-0.5">
-                <span className="text-sm text-muted">LinkedIn</span>
-                <Ext href={site.linkedin} className="font-medium hover:text-signal">
-                  Profile
-                </Ext>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-sm text-muted">GitHub</span>
-                <Ext href={site.github} className="font-medium hover:text-signal">
-                  Shahnawazfatmi
-                </Ext>
-              </div>
-            </div>
+function Letters() {
+  return (
+    <section id="contact" className="page py-16 md:py-24">
+      <SectionBar label="Letters" note="Write to the engineer" />
+      <div className="mt-10 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="reveal flex flex-col gap-6">
+          <h2 className="headline text-[clamp(2.4rem,5.4vw,4.2rem)]">Let&apos;s work together.</h2>
+          <p className="deck max-w-[46ch] text-[1.18rem]">
+            Hiring an AI engineer, agentic AI developer or AI automation engineer? I&apos;d like to hear about the role. I
+            reply within one working day.
+          </p>
+          <div className="flex flex-wrap items-center gap-4 border-y border-ink py-4">
+            <a href={`mailto:${site.email}`} className="link head break-all text-[clamp(1.3rem,2.4vw,1.85rem)]">
+              {site.email}
+            </a>
+            <CopyButton text={site.email} />
           </div>
-          <p className="text-sm text-muted">
+          <dl className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {[
+              { k: "WhatsApp / phone", v: site.phoneDisplay, href: site.whatsapp },
+              { k: "LinkedIn", v: "Profile", href: site.linkedin },
+              { k: "GitHub", v: "Shahnawazfatmi", href: site.github },
+            ].map((c) => (
+              <div key={c.k} className="flex flex-col gap-1">
+                <dt className="label !text-[0.7rem]">{c.k}</dt>
+                <dd>
+                  <Ext href={c.href} className="link">
+                    {c.v}
+                  </Ext>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="caption">
             Based in {site.location}, {site.timezone}. Open to remote teams in India, the UK and the US.
           </p>
         </div>
 
-        <div data-solid className="reveal">
+        <div className="reveal">
           <ContactForm />
         </div>
       </div>
@@ -421,19 +433,18 @@ function Contact() {
 export default function HomePage() {
   return (
     <>
-      <SiteHeader layers={L} />
-      <LayerRail layers={L} />
-      <Experience lastDepth={lastDepth(L)}>
-        <main id="main">
-          <Hero />
-          <Approach />
-          <Work />
-          <Stack />
-          <About />
-          <Contact />
-        </main>
-        <SiteFooter />
-      </Experience>
+      <PaperIntro />
+      <SiteHeader />
+      <Ticker />
+      <main id="main">
+        <FrontPage />
+        <Opinion />
+        <Work />
+        <Classifieds />
+        <Profile />
+        <Letters />
+      </main>
+      <SiteFooter />
     </>
   );
 }

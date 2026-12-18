@@ -1,87 +1,123 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { nav, site, type Layer } from "@/lib/content";
-import { useLayer } from "./useLayer";
+import { useEffect, useRef, useState } from "react";
+import { nav, paper, site } from "@/lib/content";
+import LocalTime from "./LocalTime";
 
-/** `layers` drives the live "layer_03 // skills" readout; leave it out on pages without the 3D journey. */
-export default function SiteHeader({ layers = [] }: { layers?: Layer[] }) {
+/** "Friday, 18 December 2026" and the day of the year, in India time. */
+function useEdition() {
+  const [ed, setEd] = useState<{ date: string; no: number } | null>(null);
+  useEffect(() => {
+    const now = new Date();
+    const date = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(now);
+    const ist = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+    const no = Math.floor((ist.getTime() - new Date(ist.getFullYear(), 0, 0).getTime()) / 86_400_000);
+    setEd({ date, no });
+  }, []);
+  return ed;
+}
+
+/**
+ * The masthead (edition line, paper name, motto) and, under it, a section
+ * bar that sticks to the top of the screen and shows a small masthead once
+ * the big one has scrolled away. `section` labels pages other than the front page.
+ */
+export default function SiteHeader({ section }: { section?: string }) {
+  const ed = useEdition();
   const [open, setOpen] = useState(false);
-  const layer = useLayer();
-  const current = layers.find((l) => l.depth === layer) ?? layers[0];
-  const minimal = !current;
+  const [stuck, setStuck] = useState(false);
+  const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting));
+    io.observe(sentinel.current!);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      io.disconnect();
+    };
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-bg/55 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl">
-      <div className="shell flex h-16 items-center gap-6">
-        <a href="/#top" className="mr-auto flex items-center gap-3" aria-label="Shahnawaz Akhtar Fatmee, back to top">
-          <span className="relative size-10 shrink-0 rounded-full p-[2px] [background:conic-gradient(from_210deg,#c4f25b,#6ad7ff,#c4f25b)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={site.avatar} alt="" width={40} height={40} className="size-full rounded-full object-cover" />
-            <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-bg bg-signal" aria-hidden="true" />
+    <>
+      <header className="page pt-[max(14px,env(safe-area-inset-top,0px))]">
+        <div className="label flex items-center justify-between gap-4 pb-2.5 !text-[0.7rem] sm:!text-[0.74rem]">
+          <span>
+            Vol. I · No. {ed?.no ?? "—"} <span className="hidden sm:inline">· {section ?? "Gurugram Edition"}</span>
           </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-[0.95rem] font-bold [font-stretch:112%]">Shahnawaz Fatmee</span>
-            <span className="label hidden !text-[0.6rem] sm:block">AI Engineer</span>
+          <span className="hidden md:inline">{ed?.date ?? " "}</span>
+          <span>
+            <LocalTime />
           </span>
+        </div>
+        <div className="rule" />
+        <a href="/" className="press masthead block py-4 text-center text-[clamp(2.6rem,9.6vw,7.4rem)] sm:py-5" aria-label={`${paper.name}: ${site.name}, home`}>
+          {paper.name}
         </a>
-
-        <p className={`label hidden items-center gap-2 ${minimal ? "" : "lg:flex"}`} aria-live="off">
-          <span className="pulse-dot inline-block size-1.5 rounded-full bg-signal" aria-hidden="true" />
-          layer_{String(current?.depth ?? 0).padStart(2, "0")} <span className="text-ink/80">// {current?.name}</span>
+        <p className="deck flex items-center justify-center gap-3 pb-3 text-center text-[0.92rem] sm:text-[1.02rem]">
+          <span className="hidden h-px w-14 bg-ink/40 sm:block" aria-hidden="true" />
+          {paper.motto} · the portfolio of {site.name}
+          <span className="hidden h-px w-14 bg-ink/40 sm:block" aria-hidden="true" />
         </p>
+      </header>
+      <div ref={sentinel} aria-hidden="true" />
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-1">
+      <div className={`sticky top-0 z-50 ${stuck ? "bg-paper/95 shadow-[0_1px_0_var(--ink),0_8px_20px_-14px_rgba(22,19,15,0.5)] backdrop-blur-sm" : ""}`}>
+        <div className="page">
+          <div className="flex h-12 items-center gap-4 border-y border-ink" style={{ borderTopWidth: stuck ? 0 : 3 }}>
+            <a
+              href="/"
+              className={`masthead shrink-0 text-[1.45rem] transition-[opacity,width] duration-300 ${stuck ? "opacity-100" : "pointer-events-none w-0 overflow-hidden opacity-0"}`}
+              tabIndex={stuck ? 0 : -1}
+              aria-hidden={!stuck}
+            >
+              {paper.name}
+            </a>
+            <nav aria-label="Sections" className="hidden flex-1 md:block">
+              <ul className="flex items-center justify-center gap-6 lg:gap-8">
+                {nav.map((item) => (
+                  <li key={item.href}>
+                    <a href={item.href} className="kicker text-ink-2 transition-colors hover:text-red">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <span className="flex-1 md:hidden" />
+            <a href="/#contact" className="btn btn-ink !min-h-0 shrink-0 !px-3.5 !py-1.5 !text-[0.7rem]">
+              Hire me
+            </a>
+            <button
+              type="button"
+              className="grid size-9 place-items-center border border-ink md:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close sections" : "Open sections"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <svg viewBox="0 0 24 24" className="size-[18px] fill-none stroke-current" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
+                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+        </div>
+        <nav id="mobile-nav" aria-label="Sections" hidden={!open} className="border-b border-ink bg-paper md:hidden">
+          <ul className="page flex flex-col py-2">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="rounded-full px-3.5 py-2 text-sm text-muted transition-colors hover:text-ink">
+                <a href={item.href} onClick={() => setOpen(false)} className="head flex items-center justify-between border-b border-hair py-3.5 text-xl last:border-0">
                   {item.label}
+                  <span aria-hidden="true" className="font-sans text-base">
+                    →
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-
-        <a href="/#contact" className="btn btn-signal !hidden !py-2.5 !text-sm sm:!inline-flex">
-          Hire me
-        </a>
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-full border border-line md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg viewBox="0 0 24 24" className="size-[18px] fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-            {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
-          </svg>
-        </button>
       </div>
-
-      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="border-t border-line bg-bg/95 md:hidden">
-        <ul className="shell flex flex-col py-2">
-          {[...nav, { href: "/#contact", label: "Contact" }].map((item) => (
-            <li key={item.href}>
-              <a
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="display flex items-center justify-between border-b border-line py-4 text-2xl"
-              >
-                {item.label}
-                <span aria-hidden="true" className="text-base text-muted">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+    </>
   );
 }
