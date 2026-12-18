@@ -64,14 +64,10 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="coupon relative flex flex-col gap-6 bg-paper p-6 pt-8 md:p-9 md:pt-10">
+    <form onSubmit={onSubmit} noValidate className="coupon relative flex flex-col gap-7 bg-paper p-6 pt-9 md:p-10 md:pt-11">
       <p className="kicker absolute -top-3 left-6 flex items-center gap-2 bg-paper px-2" aria-hidden="true">
         <span className="text-base">✂</span> Clip and send
       </p>
-      <div className="border-b-[3px] border-double border-ink pb-4 text-center">
-        <p className="head text-[1.5rem] uppercase tracking-wide">Letter to the engineer</p>
-        <p className="caption mt-1">Arrives in my inbox. I reply within one working day.</p>
-      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor="cf-name" className="label !text-[0.7rem]">Your name</label>

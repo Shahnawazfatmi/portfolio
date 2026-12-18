@@ -50,8 +50,7 @@ export const availability = {
   /** The hero heading types through these. */
   roles: ["AI Engineer", "Agentic AI Developer", "AI Automation Engineer", "Full-stack AI Engineer"],
   status: "Available for full-time AI roles",
-  pitch:
-    "I design, build and ship AI agents, RAG systems and voice AI that run in production, with a focus on security, low latency and cost. I'm looking for a challenging role on an AI team where I can own systems from design to deployment.",
+  pitch: "I build and ship AI agents, RAG systems and voice AI for production, with a focus on security, latency and cost.",
   now: "Building production AI at Swaran Soft · Founder of InfluPort",
   stack: ["Qwen", "OpenAI", "LangGraph", "MCP", "RAG", "FastAPI", "PyTorch"],
 };
@@ -59,8 +58,7 @@ export const availability = {
 /** Home: why I self-host models, and what it buys a product. */
 export const approach = {
   title: "Secure, fast and cost-efficient AI",
-  intro:
-    "Calling GPT or Grok for every request is fine for a prototype. At scale it gets expensive, sends your data to a third party, and adds a network round-trip to every answer. Where it pays off, I fine-tune open models such as Qwen and deploy them on our own servers.",
+  intro: "Per-token APIs like GPT and Grok get expensive at scale and send your data elsewhere. Where it pays off, I fine-tune open models such as Qwen and run them on our own servers.",
   pipeline: ["Open model, such as Qwen", "Fine-tuned on your data", "Deployed on your own servers", "Private, fast, lower cost"],
   pillars: [
     {
@@ -124,7 +122,7 @@ export const projects: Project[] = [
     kind: "Voice AI · client: Consiva AI",
     title: "A phone agent that books appointments on its own",
     summary:
-      "A real-time voice agent on a live phone line. It works out what the caller wants and books the slot through backend tools, while Python enforces the business rules so a bad prompt can't break a booking.",
+      "A real-time phone agent that books appointments through backend tools, with the business rules enforced in Python.",
     flow: ["Exotel call", "Sarvam STT", "OpenAI + tools", "PostgreSQL", "Sarvam TTS"],
     built: [
       "A Pipecat pipeline that streams call audio over WebSockets from Exotel to Sarvam speech-to-text, an OpenAI model with tool calling, and Sarvam text-to-speech.",
@@ -153,7 +151,7 @@ export const projects: Project[] = [
     kind: "RAG · client: Consiva.ai (DPDP compliance SaaS)",
     title: "A compliance assistant that cites its sources and re-indexes itself nightly",
     summary:
-      "The assistant inside Consiva.ai answers questions about India's DPDP Act from 65 pages of product and legal content. Every answer carries numbered sources, and it says so when it can't find the answer.",
+      "Answers questions about India's DPDP Act with numbered sources, and says so when it can't find the answer.",
     flow: ["Firecrawl crawl", "Clean + diff", "bge-m3 embed", "Chroma", "FastAPI /ask", "Cited answer"],
     built: [
       "A nightly pipeline that re-crawls the site, diffs it against the last run and embeds only changed chunks (IDs are content hashes). The API hot-reloads the new index.",
@@ -186,7 +184,7 @@ export const projects: Project[] = [
     kind: "Agentic AI · own project",
     title: "FATMEE: an AI coworker that plans, acts, and asks before it posts",
     summary:
-      "Inspired by TARS from Interstellar. Give it a goal and it plans the steps, runs tools in parallel, checks its own results and replans. The planner runs on our own local model on an NVIDIA GB10, with Gemini as fallback.",
+      "Give it a goal and it plans, runs tools in parallel, checks its results and replans, on our own local model on an NVIDIA GB10.",
     flow: ["Goal", "Plan", "Parallel MCP tools", "Verify", "Replan", "You approve"],
     built: [
       "An agent loop: planner, parallel executor, verifier, replanner and a final goal check, with recovery when a step fails.",
@@ -215,7 +213,7 @@ export const projects: Project[] = [
     kind: "Multi-agent desktop app · contributor, AI integration & agents",
     title: "Gignaati Workbench: a multi-agent AI coworker, live on the Microsoft Store",
     summary:
-      "A local-first desktop AI coworker. You describe the outcome; its agents plan the steps, work across your files, terminal and 40+ connected apps, and check in before anything consequential. Bring your own model, or run offline with Ollama. It's a team product: I work on its AI integration and agent layer.",
+      "A local-first desktop AI coworker on the Microsoft Store. It's a team product; I work on its AI integration and agent layer.",
     flow: ["Describe the outcome", "Agents plan", "Work across apps", "You approve", "Finished deliverable"],
     built: [
       "My scope is the AI integration and agent part of the product, not the whole app.",
@@ -233,7 +231,6 @@ export const projects: Project[] = [
     url: "https://apps.microsoft.com/detail/xp8m0wnz5b095s?hl=en-GB&gl=IN",
     cta: "View on Microsoft Store",
     links: [],
-    note: "Team product; I contribute the AI integration and agents.",
     shot: { src: "/shots/workbench.png", alt: "Gignaati Workbench listing on the Microsoft Store" },
   },
   {
@@ -245,7 +242,7 @@ export const projects: Project[] = [
     kind: "My startup · founder & sole builder",
     title: "InfluPort: one link that wins creators brand deals",
     summary:
-      "Indian creators get their portfolio, media kit and rupee rate card on one shareable link, plus an AI Creator Studio that plans their videos with them. I designed, built and run the whole product myself.",
+      "Portfolio, media kit and rate card on one link for Indian creators, plus an AI Creator Studio. I built and run it end to end.",
     flow: ["Creator signs up", "Page live in ~10 min", "Shares one link", "Brand sends a brief", "Deal closes on WhatsApp"],
     built: [
       "Creator pages at influport.in/name with reach across 7 platforms, audience breakdown, brand case studies with results, and a rate card in rupees.",
@@ -274,7 +271,7 @@ export const projects: Project[] = [
     kind: "Freelance · client: Innovations Demandify & Supply, New Delhi",
     title: "A lead-generation website for a B2B bulk-supply business",
     summary:
-      "A New Delhi supplier of corporate gifts, office furniture, housekeeping supplies and dustbins needed one site that turns bulk buyers into quote requests. I designed, built and shipped it end to end.",
+      "A B2B site that turns bulk buyers into quote requests for a New Delhi supplier, built end to end.",
     flow: ["Buyer finds a category", "Downloads a catalogue", "Asks on WhatsApp", "Sends the quote form", "Owner follows up"],
     built: [
       "Seven product category pages and four downloadable PDF catalogues, each with an \"Ask for prices\" WhatsApp link.",
@@ -301,7 +298,7 @@ export const lab = [
     id: "gb10",
     tag: "Edge inference",
     title: "Self-hosted voice stack on an NVIDIA GB10",
-    body: "Running the voice agent's LLM and speech models on local hardware instead of cloud APIs, for lower latency and lower cost per call.",
+    body: "The voice agent's LLM and speech models on local hardware, for lower latency and cost.",
     stat: { v: "local", k: "LLM + STT + TTS" },
     tags: ["NVIDIA GB10", "Local LLM", "Voice AI"],
   },
@@ -309,7 +306,7 @@ export const lab = [
     id: "bert",
     tag: "Published research",
     title: "Text emotion classification with BERT",
-    body: "Fine-tuned bert-base-uncased in PyTorch for 7 emotions, checked with a confusion matrix and macro F1, and published as a research paper.",
+    body: "BERT fine-tuned for 7 emotions, published as a research paper.",
     stat: { v: "94%", k: "precision & recall" },
     tags: ["PyTorch", "Transformers", "NLP"],
     link: { href: "https://huggingface.co/fatmee", label: "Hugging Face" },
@@ -318,7 +315,7 @@ export const lab = [
     id: "ckd",
     tag: "Healthcare ML",
     title: "Early chronic kidney disease detection",
-    body: "A Random Forest and Logistic Regression ensemble trained on ~400 clinical records, served as a Flask web app for real-time prediction.",
+    body: "An ensemble model on clinical records, served as a Flask app.",
     stat: { v: "100%", k: "recall · 96.25% accuracy" },
     tags: ["scikit-learn", "Flask", "pandas"],
     link: { href: "https://github.com/Shahnawazfatmi/ECKD-detection-ml-app", label: "GitHub" },
@@ -327,7 +324,7 @@ export const lab = [
     id: "movies",
     tag: "Recommender system",
     title: "Content-based movie recommender",
-    body: "Represents every movie by its genres, cast and plot, then recommends the closest titles by cosine similarity.",
+    body: "Recommends the closest titles by genre, cast and plot.",
     stat: { v: "top-k", k: "similar titles per movie" },
     tags: ["Content-based filtering", "Vectorisation", "Cosine similarity"],
   },
@@ -338,7 +335,7 @@ export const competencies = [
   {
     no: "01",
     title: "AI agents & agentic systems",
-    body: "Agents that plan, call tools and finish real tasks, single or multi-agent, with business rules enforced in code and a person approving anything consequential.",
+    body: "Agents that plan, call tools and finish real tasks, with a person approving what matters.",
     proof: [
       { label: "FATMEE", href: "/projects/#fatmee" },
       { label: "Gignaati Workbench", href: "/projects/#workbench" },
@@ -348,7 +345,7 @@ export const competencies = [
   {
     no: "02",
     title: "AI system design",
-    body: "Architecture for real-time and retrieval systems: latency and cost budgets, streaming, self-hosted vs. API inference, evaluation sets before launch, and monitoring after it.",
+    body: "Real-time and retrieval systems built to latency, cost and evaluation budgets.",
     proof: [
       { label: "Voice on NVIDIA GB10", href: "/projects/#lab" },
       { label: "RAG with evals", href: "/projects/#rag" },
@@ -357,7 +354,7 @@ export const competencies = [
   {
     no: "03",
     title: "Full-stack AI development",
-    body: "From the model to the product people pay for: Python and FastAPI back ends, React and Next.js front ends, databases, payments and deployment.",
+    body: "From the model to the product: FastAPI back ends, React and Next.js front ends.",
     proof: [
       { label: "InfluPort", href: "/projects/#influport" },
       { label: "RAG API + widget", href: "/projects/#rag" },
@@ -366,30 +363,12 @@ export const competencies = [
 ];
 
 export const skills = [
-  {
-    group: "Agents & orchestration",
-    items: ["LangGraph", "LangChain", "Multi-agent workflows", "Tool / function calling", "MCP", "Human-in-the-loop", "Guardrails & validation"],
-  },
-  {
-    group: "LLMs & retrieval",
-    items: ["Qwen (open-weight)", "Fine-tuning", "OpenAI", "Gemini", "Local LLMs on NVIDIA GB10", "Structured outputs", "RAG pipelines", "bge-m3 / MiniLM", "ChromaDB", "FAISS", "Pinecone", "Grounding checks"],
-  },
-  {
-    group: "System design & MLOps",
-    items: ["Self-hosted inference", "Streaming (WebSocket, SSE)", "Latency & cost budgets", "Data privacy", "Evaluation sets", "Docker", "nginx", "Monitoring & rate limits"],
-  },
-  {
-    group: "Voice AI",
-    items: ["Pipecat", "Sarvam STT / TTS", "Exotel telephony", "Real-time audio", "Latency measurement"],
-  },
-  {
-    group: "Full-stack",
-    items: ["Python", "FastAPI", "Flask", "PostgreSQL", "SQLite", "React", "Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Razorpay"],
-  },
-  {
-    group: "ML & NLP",
-    items: ["PyTorch", "Hugging Face Transformers", "BERT fine-tuning", "scikit-learn", "XGBoost", "Recommender systems"],
-  },
+  { group: "Agents & orchestration", items: ["LangGraph", "LangChain", "MCP", "Tool calling", "Multi-agent workflows"] },
+  { group: "LLMs & retrieval", items: ["Qwen fine-tuning", "OpenAI", "RAG pipelines", "ChromaDB", "FAISS"] },
+  { group: "System design & MLOps", items: ["Self-hosted inference", "Streaming", "Evaluation sets", "Docker", "nginx"] },
+  { group: "Voice AI", items: ["Pipecat", "Sarvam STT / TTS", "Exotel", "Real-time audio"] },
+  { group: "Full-stack", items: ["Python", "FastAPI", "PostgreSQL", "React", "Next.js", "TypeScript"] },
+  { group: "ML & NLP", items: ["PyTorch", "Transformers", "BERT", "scikit-learn", "XGBoost"] },
 ];
 
 export const experience = [
@@ -397,28 +376,28 @@ export const experience = [
     when: "Present",
     title: "Founder & sole builder",
     org: "InfluPort",
-    body: "Built and run a live creator-business platform: portfolios, media kits, brand inquiries, an AI Creator Studio and paid plans.",
+    body: "A live creator-business platform with an AI Creator Studio.",
     href: "/projects/#influport",
   },
   {
     when: "Jul 2026 – present",
     title: "AI/ML Engineer Intern",
     org: "Swaran Soft Support Solutions",
-    body: "Shipped a real-time voice agent and a production RAG assistant for Consiva, each with evaluation before release.",
+    body: "Shipped a real-time voice agent and a production RAG assistant.",
     href: "/projects/#voice",
   },
   {
     when: "2026",
     title: "Contributor, AI integration & agents",
     org: "Gignaati Workbench",
-    body: "Working on the AI integration and multi-agent layer of a desktop AI coworker that's live on the Microsoft Store.",
+    body: "The AI integration and agent layer of a desktop AI coworker.",
     href: "/projects/#workbench",
   },
   {
     when: "2022 – 2026",
     title: "B.Tech, Computer Science & Engineering",
     org: "Integral University, Lucknow",
-    body: "Graduated in First Division. Published research on BERT emotion classification. Event coordinator for a 10+ member team, inter-college debate winner, Internshala Campus Ambassador.",
+    body: "First Division. Published research on BERT emotion classification.",
     credential: {
       full: "/me/btech-degree.jpg",
       thumb: "/me/btech-degree-thumb.jpg",
@@ -429,11 +408,8 @@ export const experience = [
 ];
 
 export const quickFacts = [
-  { k: "Role", v: "AI Engineer: agents, AI system design, full-stack AI" },
-  { k: "Open to", v: "AI Engineer · Agentic AI · AI Automation · Full-stack AI roles" },
-  { k: "Building", v: "InfluPort (founder) · Swaran Soft (AI/ML)" },
-  { k: "Strongest proof", v: "96% relevant retrieval, 95% grounded answers" },
-  { k: "Education", v: "B.Tech CSE, Integral University · First Division, 2026" },
-  { k: "Based in", v: "Gurugram, India · from Patna, Bihar" },
-  { k: "Focus", v: "Security, latency and cost-efficient AI" },
+  { k: "Role", v: "AI Engineer" },
+  { k: "Open to", v: "Full-time AI roles · remote-ready" },
+  { k: "Education", v: "B.Tech CSE · First Division, 2026" },
+  { k: "Based in", v: "Gurugram · from Patna, Bihar" },
 ];

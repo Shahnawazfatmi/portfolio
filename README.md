@@ -2,9 +2,9 @@
 
 A newspaper-style portfolio for an AI engineer, set as a broadsheet called **The Daily Inference**. Built with Next.js 16 and Tailwind CSS 4, exported as a static site.
 
-**Design.** Warm newsprint paper (#f3eee3) with a fine grain, black ink (#16130f) and one press red (#a3161a). Four faces: UnifrakturMaguntia (masthead only), Playfair Display (headlines), Source Serif 4 (body copy, decks) and Libre Franklin (kickers, labels, bylines). Structure comes from rules: heavy, double and hairline, not shadows or rounded cards. Photos print in halftone (greyscale plus a dot screen) and come back in colour on hover.
+**Design.** Kept deliberately light on text, with generous space between sections. Warm newsprint paper (#f3eee3) with a fine grain, black ink (#16130f) and one press red (#a3161a). Four faces: UnifrakturMaguntia (masthead only), Playfair Display (headlines), Source Serif 4 (body copy, decks) and Libre Franklin (kickers, labels, bylines). Structure comes from rules: heavy, double and hairline, not shadows or rounded cards. Photos print in halftone (greyscale plus a dot screen) and come back in colour on hover.
 
-**Motion, kept newspaper-quiet.** The masthead settles like a press plate, the front-page headline prints word by word, the "Latest" ticker runs under the masthead, the wanted role flips like a split-flap board, numbers count up, a typewritten "Live wire" replays an agent booking, a red dot runs along Fig. 1, the experience rail fills as you scroll, and sections rise in. Everything stops under reduced motion.
+**Motion, kept newspaper-quiet.** The masthead settles like a press plate, the front-page headline prints word by word, the "Latest" ticker runs under the masthead, the "Now seeking" role flips like a split-flap board, numbers count up, a red dot runs along Fig. 1, the experience rail fills as you scroll, and sections rise in. Everything stops under reduced motion.
 
 **Opening.** On a fresh visit or reload of the front page, the paper lies folded on a desk; a click, scroll, swipe or key press unfolds it and zooms into the live page (`src/components/PaperIntro.tsx`). It is skipped when returning from `/projects/`, for `/#section` links and under reduced motion.
 
@@ -14,14 +14,14 @@ A newspaper-style portfolio for an AI engineer, set as a broadsheet called **The
 
 | Section | id | What it holds |
 | --- | --- | --- |
-| Front page | `top` | Lead story with portrait, Position Wanted classified, By the numbers, Live wire, Inside this edition |
+| Front page | `top` | Headline, one-line pitch, flipping role, portrait, three numbers |
 | Opinion | `approach` | Secure, fast, cost-efficient AI: op-ed, pull quote, Fig. 1 pipeline, three pillars |
 | Section B teaser | `work` | "Explore my work" and three clippings, linking to `/projects/` |
 | Classifieds | `stack` | Three competency ads and the skill listings |
 | Profile | `about` | Career record with filling rail, degree clipping, fact file |
 | Letters | `contact` | Email, phone, links and the clip-and-send contact form |
 
-**`/projects/` (Section B: Technology)**: an index, then every project as a full article (B1–B6): kicker, headline, deck, a halftone screenshot that opens the live site, By the numbers, How it's built, stack and buttons. Then research briefs (B7) and a closing Position Wanted ad.
+**`/projects/` (Section B: Technology)**: an index, then every project (B1–B6) with a headline, summary, three numbers, buttons and a halftone screenshot that opens the live site; build details fold away under "How it's built". Then research briefs (B7) and a closing call to action.
 
 ## Run it
 
@@ -42,9 +42,8 @@ src/app/page.tsx                    front page
 src/app/projects/page.tsx           Section B: every project
 src/components/SiteHeader.tsx       masthead, edition line and sticky section bar
 src/components/Paper.tsx            ticker, section bar, word-by-word headline
-src/components/AgentTrace.tsx       the "Live wire" agent dispatch
 src/components/AskAI.tsx            the "Ask my AI" panel
-src/components/RoleRotator.tsx      the flipping role in Position Wanted
+src/components/RoleRotator.tsx      the flipping "Now seeking" role
 public/shots/                       live-site screenshots (1440×900)
 public/me/                          portrait, avatar, degree certificate (ID numbers redacted)
 previous-design/                    an earlier design, kept for reference
